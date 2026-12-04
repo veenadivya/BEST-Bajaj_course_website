@@ -430,6 +430,7 @@ const COURSE = {
         ["HV and HF measurement", "HV differential probe; HF current probe; clamp-on probes (CT and Hall); Rogowski coils."]
       ] },
     { n: 3, hrs: "10 h", title: "Sensing, Signal Conditioning & Non-Electrical Quantities", color: "var(--u3)",
+      materials: [["Unit-III Detailed Lecture Notes — principle, construction, working, characteristics and applications of each sensor, with worked examples (04-12-2026)", "materials/EE236AI_Unit3_Detailed_Notes.pdf"]],
       blurb: "Measuring safely and cleanly: differential and isolated sensing, signal-conditioner design and interfaces, and the transducers that turn strain, motion, force, temperature, pressure and flow into signals.",
       topics: [
         ["Differential voltage measurement", "Single-ended vs differential; common-mode voltage; CMRR; the three op-amp instrumentation amplifier."],
@@ -739,7 +740,52 @@ const VIDEOS = [
    ["Principles and features of electromagnetic flow meters", "https://www.keyence.com/ss/products/process/flowknowledge/types/electromagnetic.jsp", "Keyence", "article"],
    ["More videos: Bourdon tube and diaphragm pressure gauges", YT("bourdon tube pressure gauge working animation"), "YouTube search", "animation"],
    ["More videos: Pirani and ionisation vacuum gauges", YT("pirani gauge ionization gauge working principle"), "YouTube search", "video"],
-   ["More videos: orifice, turbine and ultrasonic flowmeters", YT("orifice plate turbine ultrasonic flow meter working animation"), "YouTube search", "animation"]] }
+   ["More videos: orifice, turbine and ultrasonic flowmeters", YT("orifice plate turbine ultrasonic flow meter working animation"), "YouTube search", "animation"]] },
+ { u: 3, t: "Short videos · Slides 4–5 · Oscilloscope probes for special measurements", items: [
+   ["High-voltage differential probe – High-voltage differential probe for CAN bus", "https://www.youtube.com/shorts/GhBya5Clm1E", "YouTube Shorts", "short"],
+   ["Hall-effect current sensing – Hall-effect current sensing explained", "https://www.youtube.com/shorts/aKynfXz0eeg", "YouTube Shorts", "short"],
+   ["Clamp-on current probe – How clamp meters measure current without cutting wires", "https://www.youtube.com/shorts/bKKvYPZzwfs", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slides 6–8 · Differential measurement, isolation and signal conditioning", items: [
+   ["Instrumentation amplifier – Instrumentation amplifier", "https://www.youtube.com/shorts/zyPFh33dnr8", "YouTube Shorts", "short"],
+   ["Optocoupler isolation – Optocoupler for galvanic isolation", "https://www.youtube.com/shorts/X3bQ53DMuDE", "YouTube Shorts", "short"],
+   ["4–20 mA current loop – 4–20 mA signal basics explained simply", "https://www.youtube.com/shorts/MY9sMqw7lmY", "YouTube Shorts", "short"],
+   ["4–20 mA current loop – Analog 4–20 mA sensors explained", "https://www.youtube.com/shorts/oqU6I4B5QL4", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 10 · Strain and gauge sensitivity", items: [
+   ["Strain gauge – How a strain gauge actually works", "https://www.youtube.com/shorts/PKqGko_1RjM", "YouTube Shorts", "short"],
+   ["Strain gauge – Strain gauge working principle", "https://www.youtube.com/shorts/jONEF41Ry4w", "YouTube Shorts", "short"],
+   ["Strain gauge – Effect of tensile force on a strain gauge", "https://www.youtube.com/shorts/kw8fSkAecOY", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 11 · Displacement", items: [
+   ["LVDT – What is LVDT?", "https://www.youtube.com/shorts/btFvFmyzsCA", "YouTube Shorts", "short"],
+   ["LVDT – Engineers use this sensor for precision (LVDT)", "https://www.youtube.com/shorts/WS6ddRv-cQc", "YouTube Shorts", "short"],
+   ["Strain-gauge displacement sensor – How does a strain-gauge-based displacement sensor work?", "https://www.youtube.com/shorts/4Gf2ohIGH6g", "YouTube Shorts", "short"],
+   ["Optical (rotary) encoder – Rotary encoder working in 30 seconds", "https://www.youtube.com/shorts/RUEd3qSX9do", "YouTube Shorts", "short"],
+   ["Optical (rotary) encoder – How a rotary encoder knows exactly where the shaft is", "https://www.youtube.com/shorts/G716lB4w3XY", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 12 · Velocity and angular velocity", items: [
+   ["Optical gyroscope (Sagnac effect) – Laser gyros and the Sagnac effect", "https://www.youtube.com/shorts/uFgzvzaNhis", "YouTube Shorts", "short"],
+   ["Optical gyroscope (Sagnac effect) – Waves in a ring: the Sagnac interferometer", "https://www.youtube.com/shorts/_YF35Oh2WiQ", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 13 · Acceleration", items: [
+   ["MEMS accelerometer – Inside a MEMS accelerometer", "https://www.youtube.com/shorts/29ifw1AVgcI", "YouTube Shorts", "short"],
+   ["MEMS accelerometer – How it works: MEMS accelerometer and IMUs", "https://www.youtube.com/shorts/MgWY9lA-u28", "YouTube Shorts", "short"],
+   ["Accelerometer application – How it works: car airbags and accelerometers", "https://www.youtube.com/shorts/0XoLacFYBGY", "YouTube Shorts", "short"],
+   ["Piezoelectric sensor – How piezoelectric vibration sensors work", "https://www.youtube.com/shorts/X-ZKsv2bK2M", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slides 14–15 · Force and torque", items: [
+   ["Strain-gauge load cell – How does a strain-gauge load cell work?", "https://www.youtube.com/shorts/2Sphc0G2SH0", "YouTube Shorts", "short"],
+   ["Load cell – What is a load cell?", "https://www.youtube.com/shorts/qwgSNqS1mJg", "YouTube Shorts", "short"],
+   ["Torque sensor – How a torque sensor works (e-bike)", "https://www.youtube.com/shorts/WlXhNYtorbw", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 16 · Temperature", items: [
+   ["Thermocouple – Thermocouple explained in 10 seconds", "https://www.youtube.com/shorts/uNv48jaYsjI", "YouTube Shorts", "short"],
+   ["Thermocouple – Working principle of a thermocouple", "https://www.youtube.com/shorts/llcMi6oiqQs", "YouTube Shorts", "short"],
+   ["RTD – Working principle of RTD", "https://www.youtube.com/shorts/_yE6QxnrrQM", "YouTube Shorts", "short"],
+   ["RTD and thermocouple – RTDs vs thermocouples explained", "https://www.youtube.com/shorts/jNhmmD_E4vY", "YouTube Shorts", "short"],
+   ["Thermistor – How NTC thermistors work", "https://www.youtube.com/shorts/3N2GyUUsD5w", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 17 · Pressure", items: [
+   ["Bourdon-tube gauge – How does this gauge work without electricity?", "https://www.youtube.com/shorts/0n0YWmEnXi0", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 19 · Flow", items: [
+   ["Electromagnetic flow meter – Magnetic flow meter working principle", "https://www.youtube.com/shorts/dKKyYnJp5oQ", "YouTube Shorts", "short"],
+   ["Orifice meter – Orifice meter construction and working", "https://www.youtube.com/shorts/ZwYqlOgSVIM", "YouTube Shorts", "short"],
+   ["Ultrasonic flow meter – Ultrasonic flow meter", "https://www.youtube.com/shorts/4f7JTBrArM8", "YouTube Shorts", "short"]] },
+ { u: 3, t: "Short videos · Slide 20 · Liquid measurement", items: [
+   ["Ultrasonic level sensor – External ultrasonic level sensor in action", "https://www.youtube.com/shorts/_cUYnmky3ac", "YouTube Shorts", "short"]] }
 ];
 
 /* ===================== CO–PO–PSO (department CAM, 2025 scheme, revised 14-10-2026) ===================== */
@@ -991,7 +1037,7 @@ VIEWS.unit = (n) => {
   $("#unLabs").innerHTML = LABS.filter(l => l.u === n).map(labTile).join("");
   $("#unCards").innerHTML = CARDS.filter(c => c[0] === n).map(cardHTML).join("");
   $("#unWatch").innerHTML = watchBlock(VIDEOS.filter(g => g.u === n));
-  $("#unAR").innerHTML = n === 2 ? `<h2 style="margin-top:22px">See it in 3D and AR</h2><div class="grid g2">${AR_MODELS.map(arTile).join("")}</div>` : "";
+  $("#unAR").innerHTML = AR_MODELS.some(a => a.u === n) ? `<h2 style="margin-top:22px">See it in 3D and AR</h2><div class="grid g2">${AR_MODELS.filter(a => a.u === n).map(arTile).join("")}</div>` : "";
   $("#unMat").innerHTML = (u.materials || []).length ? u.materials.map(m => `<a class="card" href="${m[1]}" target="_blank" rel="noopener" style="border-top:4px solid ${u.color}"><b>📄 ${m[0]}</b><div class="small muted">Opens the PDF in a new tab</div></a>`).join("") : '<p class="muted small">Notes for this unit will be added here.</p>';
 };
 function labTile(l) {
@@ -1066,8 +1112,8 @@ function drawMeter(svg, pct, r) {
 }
 
 /* ===================== WATCH & LEARN ===================== */
-const KIND = { video: "▶ Video", animation: "◐ Animation", interactive: "☰ Interactive", article: "¶ Article" };
-const ytId = (u) => { const m = /youtube\.com\/watch\?v=([\w-]{11})/.exec(u); return m ? m[1] : null; };
+const KIND = { short: "▮ Short", video: "▶ Video", animation: "◐ Animation", interactive: "☰ Interactive", article: "¶ Article" };
+const ytId = (u) => { const m = /youtube\.com\/(?:watch\?v=|shorts\/)([\w-]{11})/.exec(u); return m ? m[1] : null; };
 function resKey(u) { let s = 0; for (const c of u) s = (s * 33 + c.charCodeAt(0)) >>> 0; return "v" + s.toString(36); }
 function resHTML(it) {
   const [title, url, src, kind] = it, id = ytId(url), k = resKey(url), seen = S.done[k];
@@ -1636,10 +1682,59 @@ const AR_MODELS = [
   ["guard", "Hand guard", "0m -0.006m 0.02m", "Keep the hand below this barrier. It marks the minimum safe distance from the live conductor.", "Tap the barrier that keeps fingers away from the conductor."],
   ["lcd", "Display", "0m -0.03m 0.019m", "The amplified Hall voltage is converted by an ADC and shown in amperes (here 12.6 A DC).", "Tap where the current reading appears."],
   ["zero", "DC ZERO", "0m -0.127m 0.021m", "Removes the Hall-element offset and residual magnetism of the core before a DC measurement. Press it with the jaw empty.", "Tap the key pressed with the jaw empty before measuring DC."],
-  ["sel", "Function selector", "0m -0.087m 0.03m", "Selects A DC, A AC, V or Ω. A current-transformer clamp works only on AC; a Hall-effect clamp works on both.", "Tap the control that selects A DC or A AC."]] }
+  ["sel", "Function selector", "0m -0.087m 0.03m", "Selects A DC, A AC, V or Ω. A current-transformer clamp works only on AC; a Hall-effect clamp works on both.", "Tap the control that selects A DC or A AC."]] },{ id: "lvdt", u: 3, icon: "🧲", name: "LVDT (displacement)", sub: "Primary, two secondaries and a movable soft-iron core in a cut-away view: move the core and watch the output and its phase.",
+  orbit: "0deg 72deg auto", cartoon: "A cartoon glove pushes the rod in and pulls it out through the null position.", parts: [
+  ["prim", "Primary winding", "0m 0.023m 0m", "The centre coil is excited by an AC carrier, typically 1–10 kHz at a few volts. Its alternating flux links the two secondaries through the soft-iron core.", "Tap the coil excited by the AC carrier."],
+  ["s1", "Secondary S1", "-0.054m 0.023m 0m", "One of two identical secondaries placed symmetrically on either side of the primary. The core position decides how much primary flux links S1, so E<sub>S1</sub> changes with displacement.", "Tap the secondary on the left of the primary."],
+  ["s2", "Secondary S2", "0.054m 0.023m 0m", "Connected in series opposition with S1, so the output is V<sub>o</sub> = E<sub>S2</sub> − E<sub>S1</sub>. With the core moved towards S2, E<sub>S2</sub> > E<sub>S1</sub>.", "Tap the secondary on the right of the primary."],
+  ["core", "Soft-iron core (movable)", "-0.012m 0m 0.007m", "A high-permeability nickel-iron core that slides freely inside the former. It does not touch the coils, so there is no friction, wear or hysteresis from contact: resolution is practically infinite.", "Tap the part whose position is being measured."],
+  ["rod", "Non-magnetic push rod", "0.11m 0m 0.003m", "A stainless-steel rod couples the core to the object whose displacement is measured. It must be non-magnetic so that it does not disturb the flux pattern.", "Tap the rod that connects the core to the moving object."],
+  ["null", "Null position", "0m -0.0095m 0.001m", "With the core centred, E<sub>S1</sub> = E<sub>S2</sub> and V<sub>o</sub> = 0 (in practice a small residual voltage remains). Crossing the null reverses the phase of V<sub>o</sub> by 180°: the phase tells the direction, the magnitude tells the distance.", "Tap the position at which the output is zero."],
+  ["former", "Coil former", "-0.0255m -0.0095m 0.001m", "An insulating tube (glass-filled polymer or ceramic) that carries the three windings and guides the core.", "Tap the insulating tube that carries the windings."],
+  ["case", "Magnetic shield (housing)", "-0.03m -0.03m 0m", "A high-permeability steel case shields the coils from external magnetic fields and electrostatic pick-up.", "Tap the outer shield."],
+  ["leads", "Leads and terminal block", "0m 0.056m 0.005m", "Two leads for the primary, four for the secondaries. A phase-sensitive (synchronous) demodulator converts V<sub>o</sub> to a DC voltage whose sign gives the direction.", "Tap where the coil leads are terminated."]] },
+{ id: "loadcell", u: 3, icon: "⚖️", name: "Strain-gauge load cell", sub: "A cantilever with four bonded strain gauges in a full Wheatstone bridge: add weight and watch the strain and bridge output.",
+  orbit: "20deg 75deg auto", cartoon: "A cartoon weight drops onto the free end, bounces, rests and hops off.", parts: [
+  ["support", "Fixed support", "-0.0925m 0m 0.025m", "The beam is clamped rigidly here. The bending moment, and hence the strain, is largest near the support, which is why the gauges are bonded close to it.", "Tap the rigid clamp of the cantilever."],
+  ["beam", "Elastic element (cantilever)", "0.02m 0m 0.0126m", "An aluminium or steel beam converts force into strain. Surface strain at the gauges: ε = 6·F·L/(E·b·t²), where L is the distance from the load to the gauge.", "Tap the element that converts force into strain."],
+  ["r1", "Tension gauges R1, R3 (top)", "-0.05m 0.0047m 0.006m", "Under a downward load the top surface stretches: the foil gets longer and thinner, so its resistance rises. ΔR/R = GF·ε, with GF ≈ 2 for a metal-foil gauge.", "Tap a gauge whose resistance increases under load."],
+  ["r2", "Compression gauges R2, R4 (bottom)", "-0.05m -0.0047m 0.006m", "The bottom surface shortens, so these gauges decrease in resistance. Placing tension and compression gauges in opposite arms makes a full bridge with four times the quarter-bridge output and automatic temperature compensation.", "Tap a gauge whose resistance decreases under load."],
+  ["load", "Applied load", "0.086m -0.043m 0.016m", "The force F = m·g acts at the free end. Doubling the load doubles the strain and the bridge output: the load cell is linear within its rated capacity.", "Tap the force being measured."],
+  ["arrow", "Direction of force", "0.086m 0.055m 0.002m", "The arrow shows the line of action of the force. A load cell is designed so that only the force along this axis produces an output.", "Tap the arrow showing the direction of the force."],
+  ["bridge", "Bridge and terminal board", "-0.0925m 0.054m 0.015m", "The four gauges form a Wheatstone bridge. Full bridge: V<sub>o</sub> = V<sub>ex</sub>·GF·ε. The output is a few millivolts, so an instrumentation amplifier follows.", "Tap the board where the four gauges are wired into a bridge."],
+  ["cable", "Excitation and signal cable", "-0.14m 0.035m 0.003m", "Four or six wires: excitation +/−, signal +/− and, in six-wire cells, sense lines that correct for lead-resistance drop.", "Tap the cable that carries excitation and signal."]] },
+{ id: "bourdon", u: 3, icon: "⏲️", name: "Bourdon-tube pressure gauge", sub: "C-shaped tube, link, sector, pinion and pointer: raise the pressure and watch the tube uncurl and the pointer climb.",
+  orbit: "0deg 85deg auto", cartoon: "A cartoon hand pump pumps three strokes; the tube uncurls and the pointer climbs; then the valve releases.", parts: [
+  ["socket", "Socket (pressure inlet)", "0m -0.085m 0.01m", "The threaded socket connects the gauge to the process. The open end of the tube is brazed into it and is held fixed.", "Tap where the pressure enters."],
+  ["tube", "Bourdon tube (C-type)", "-0.0443m -0.0078m 0.012m", "A tube of elliptical (flattened) cross-section bent into a C of about 250°. Pressure inside tends to make the cross-section circular, so the tube tends to straighten.", "Tap the element that converts pressure into displacement."],
+  ["tip", "Sealed free end (tip)", "0.0443m 0.0078m 0.012m", "The closed tip moves when pressure is applied. Its displacement is small (a few millimetres) and approximately proportional to pressure within the elastic range.", "Tap the end of the tube that moves."],
+  ["link", "Link", "0.041m -0.011m 0.016m", "The link transmits the tip movement to the sector. Its adjustable length and position set the zero and span (calibration).", "Tap the part that connects the tip to the sector."],
+  ["sector", "Toothed sector", "0.006m -0.012m 0.014m", "The pivoted sector converts the small linear movement of the link into rotation and, with the pinion, amplifies it.", "Tap the toothed part that rotates on its pivot."],
+  ["pinion", "Pinion", "0.0045m 0m 0.015m", "A small gear on the pointer spindle. Because it is much smaller than the sector, a small sector rotation turns the pointer through a large angle (270° full scale).", "Tap the small gear on the pointer spindle."],
+  ["pointer", "Pointer", "-0.03m -0.03m 0.032m", "Moves over a 270° circular scale calibrated in bar (or kPa, psi).", "Tap the part that indicates the reading."],
+  ["spring", "Hairspring", "-0.008m 0.006m 0.017m", "Keeps the sector and pinion teeth in contact, removing backlash, so the pointer returns accurately to zero.", "Tap the spring that removes backlash."],
+  ["dial", "Dial (0–10 bar)", "0m 0.065m -0.007m", "Gauge pressure is read: the tube measures the difference between the pressure inside and the atmosphere outside.", "Tap the calibrated scale."]] },
+{ id: "emflow", u: 3, icon: "💧", name: "Electromagnetic flowmeter", sub: "Coils, field, electrodes and an insulating liner: change the velocity and compute the induced emf E = B·D·v.",
+  orbit: "35deg 70deg auto", autoplay: "Flow", cartoon: "A cartoon fish rides the flow; the emf arrow pulses as the conducting liquid cuts the field.", parts: [
+  ["pipe", "Non-magnetic pipe", "0.07m 0.044m 0m", "Stainless steel or another non-magnetic material, so that the coil field passes into the liquid instead of being short-circuited by the pipe wall.", "Tap the non-magnetic measuring tube."],
+  ["liner", "Insulating liner", "0.06m -0.038m 0m", "PTFE, rubber or ceramic lining insulates the liquid from the metal pipe, so the induced emf is not shorted out.", "Tap the insulating lining."],
+  ["coils", "Field coils", "0.02m 0.058m 0.026m", "Two coils above and below the pipe produce a uniform field B across the flow. Pulsed-DC excitation is common: it avoids electrode polarisation and allows automatic zero.", "Tap the coils that produce the magnetic field."],
+  ["field", "Magnetic field B", "0.03m 0.02m 0.02m", "Field B is perpendicular to the flow and to the line joining the electrodes (Faraday's law of induction).", "Tap the field lines."],
+  ["fluid", "Conducting liquid", "-0.05m -0.01m 0.01m", "The liquid acts as a moving conductor of length D. It must have a minimum conductivity (about 5 µS/cm): water, slurries, acids — but not oils or gases.", "Tap the moving conductor."],
+  ["elec", "Electrodes", "0m 0m 0.046m", "Two electrodes flush with the liner pick up the induced emf E = B·D·v. No moving parts and no obstruction: negligible pressure loss.", "Tap where the induced emf is picked up."],
+  ["emf", "Induced emf E", "0m 0.002m 0.015m", "E = B·D·v is proportional to the average velocity, so volume flow Q = (π·D²/4)·v = (π·D/4B)·E. The output is linear.", "Tap the induced emf across the pipe."],
+  ["flange", "Flanges", "-0.106m 0.045m 0.045m", "The meter is installed in-line between pipe flanges, with the pipe full and enough straight length upstream.", "Tap the flanges that connect the meter to the pipeline."],
+  ["tx", "Transmitter (converter)", "0m 0.114m 0.023m", "Amplifies the microvolt-to-millivolt emf, rejects noise and outputs flow rate and total, typically as 4–20 mA.", "Tap the converter that shows the flow rate."]] }
 ];
 
 let arState = { quiz: null, timer: null };
+const CARTOON_BTN = `<div class="row" style="margin-top:8px"><button class="btn" id="arCartoon">▶ Play cartoon: apply the load</button></div>`;
+const U3CTL = {
+  lvdt: `<div class="card arctl"><b>Core displacement</b><div class="row"><input type="range" id="arX" min="-3" max="3" value="0" step="0.1" style="flex:1" aria-label="Core displacement in millimetres"><b id="arXv">0.0 mm</b></div><div class="small" id="arCalc"></div>${CARTOON_BTN}</div>`,
+  loadcell: `<div class="card arctl"><b>Load on the free end</b><div class="row"><input type="range" id="arM" min="0" max="5" value="2" step="0.1" style="flex:1" aria-label="Mass in kilograms"><b id="arMv">2.0 kg</b></div><div class="small" id="arCalc"></div>${CARTOON_BTN}</div>`,
+  bourdon: `<div class="card arctl"><b>Applied pressure</b><div class="row"><input type="range" id="arP" min="0" max="10" value="4" step="0.1" style="flex:1" aria-label="Pressure in bar"><b id="arPv">4.0 bar</b></div><div class="small" id="arCalc"></div>${CARTOON_BTN}</div>`,
+  emflow: `<div class="card arctl"><b>Flow velocity</b><div class="row"><input type="range" id="arV" min="0" max="5" value="1.5" step="0.1" style="flex:1" aria-label="Velocity in metres per second"><b id="arVv">1.5 m/s</b></div><div class="small" id="arCalc"></div>${CARTOON_BTN}</div>`
+};
 const sci = (x) => { if (!x) return "0"; const e = Math.floor(Math.log10(Math.abs(x))); return (x / 10 ** e).toFixed(2) + " × 10<sup>" + e + "</sup>"; };
 function loadMV() {
   if (window.customElements && customElements.get("model-viewer")) return;
@@ -1647,21 +1742,21 @@ function loadMV() {
   const s = document.createElement("script"); s.type = "module"; s.id = "mvScript"; s.src = "ar/model-viewer.min.js"; document.head.appendChild(s);
 }
 function arTile(m) {
-  const c = COURSE.units[1].color;
+  const c = COURSE.units[m.u - 1].color;
   return `<a class="card labtile" style="--c:${c}" href="#ar/${m.id}"><span class="ico" aria-hidden="true">${m.icon}</span><span><b>${m.name}</b> ${S.done["ar-" + m.id] ? '<span class="pill small">completed</span>' : ""}<br><span class="small muted">${m.sub}</span></span></a>`;
 }
 VIEWS.ar = (id) => {
   clearInterval(arState.timer); arState.quiz = null;
   const m = AR_MODELS.find(x => x.id === id);
   if (!m) {
-    $("#arHead").innerHTML = `<div class="kicker" style="color:${COURSE.units[1].color}">Unit II · 3D and AR</div><h1>See the instruments in 3D</h1>
+    $("#arHead").innerHTML = `<div class="kicker" style="color:${COURSE.units[1].color}">Units II and III · 3D and AR</div><h1>See the instruments and sensors in 3D</h1>
       <p class="muted">Rotate, zoom and explore each instrument, then place it on your desk in augmented reality. On an Android phone (ARCore) or an iPhone/iPad, open a model and tap <b>View in your space</b>. On a laptop, drag to rotate and scroll to zoom. Each model has a <b>Spot the part</b> challenge (+20 XP).</p><div class="card row" style="gap:14px;align-items:center;margin-bottom:14px"><img src="ar/qr_ar.svg" alt="QR code that opens this 3D and AR page" width="110" height="110" style="background:#fff;border-radius:8px"><span class="small"><b>In class:</b> scan this code with a phone camera to open the 3D/AR page, then tap a model and <b>View in your space</b> to place it on the desk.</span></div>`;
-    $("#arBody").innerHTML = `<div class="grid g2">${AR_MODELS.map(arTile).join("")}</div>`; return;
+    $("#arBody").innerHTML = [2, 3].map(u => `<h2 style="margin-top:18px;color:${COURSE.units[u - 1].color}">Unit ${["I", "II", "III"][u - 1]} · ${u === 2 ? "Electrical and electronic instruments" : "Sensors and transducers"}</h2><div class="grid g2">${AR_MODELS.filter(a => a.u === u).map(arTile).join("")}</div>`).join(""); return;
   }
   loadMV();
-  if (!S.labs["ar-" + m.id]) { S.labs["ar-" + m.id] = 1; addXP(5); logEvent({ m: "open", i: "ar-" + m.id, u: 2, xp: 5 }); checkBadges(); save(); }
-  const c = COURSE.units[1].color;
-  $("#arHead").innerHTML = `<a href="#ar" class="small">← All 3D models</a><div class="kicker" style="color:${c}">Unit II · 3D and AR</div><h1>${m.name}</h1><p class="muted">${m.sub}</p>`;
+  if (!S.labs["ar-" + m.id]) { S.labs["ar-" + m.id] = 1; addXP(5); logEvent({ m: "open", i: "ar-" + m.id, u: m.u, xp: 5 }); checkBadges(); save(); }
+  const c = COURSE.units[m.u - 1].color;
+  $("#arHead").innerHTML = `<a href="#ar" class="small">← All 3D models</a><div class="kicker" style="color:${c}">Unit ${["I", "II", "III"][m.u - 1]} · 3D and AR</div><h1>${m.name}</h1><p class="muted">${m.sub}</p>`;
   const hs = m.parts.map((p, i) => `<button class="hs" slot="hotspot-${p[0]}" data-position="${p[2]}" data-normal="0m 0m 1m" data-part="${p[0]}" aria-label="${esc(p[1])}"><span>${i + 1}</span></button>`).join("");
   const extra = m.id === "pmmc" ? `<div class="card arctl"><b>Coil current</b>
       <div class="row"><input type="range" id="arI" min="0" max="100" value="50" style="flex:1" aria-label="Coil current in microamperes"><b id="arIv">50 µA</b></div>
@@ -1673,9 +1768,10 @@ VIEWS.ar = (id) => {
     : m.id === "dso" ? `<div class="card arctl"><b>Read the screen</b><p class="small">Screen: CH1 2.00 V/div (channel set to 1×), M 200 µs/div. The probe switch is at <b>×10</b>. Find the actual signal values.</p>
       <div class="grid g3"><label class="small">Vpp (V)<input id="dVpp" inputmode="decimal"></label><label class="small">Vrms (V)<input id="dVrms" inputmode="decimal"></label><label class="small">f (Hz)<input id="dF" inputmode="decimal"></label></div>
       <div class="row" style="margin-top:8px"><button class="btn" id="dChk">Check</button><span class="small" id="dMsg"></span></div></div>`
+    : U3CTL[m.id] ? U3CTL[m.id]
     : `<div class="card arctl"><b>Where does each lead go?</b><p class="small">Voltage: black → COM, red → VΩHz, meter in <b>parallel</b>. Current: black → COM, red → mA or 10 A, meter in <b>series</b> with the load. Resistance: switch the circuit off first.</p></div>`;
   $("#arBody").innerHTML = `<div class="arwrap">
-    <div class="arstage"><model-viewer id="mv" src="ar/${m.id}.glb" alt="3D model of a ${esc(m.name)}" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="1" exposure="1.05" environment-image="neutral" camera-orbit="${m.orbit}" interaction-prompt="auto" ${m.id === "clamp" ? 'autoplay animation-name="Field"' : ""}>
+    <div class="arstage"><model-viewer id="mv" src="ar/${m.id}.glb" alt="3D model of a ${esc(m.name)}" camera-controls touch-action="pan-y" ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" shadow-intensity="1" exposure="1.05" environment-image="neutral" camera-orbit="${m.orbit}" interaction-prompt="auto" ${m.id === "clamp" ? 'autoplay animation-name="Field"' : m.autoplay ? `autoplay animation-name="${m.autoplay}"` : ""}>
       ${hs}<button slot="ar-button" class="btn arbtn">📱 View in your space</button>
       <div class="arprog" slot="progress-bar"></div></model-viewer>
       <div class="row small" style="margin-top:8px;justify-content:space-between"><span class="muted">Drag to rotate · scroll or pinch to zoom · tap a number to learn the part</span><label><input type="checkbox" id="arLbl" checked> Show numbers</label></div></div>
@@ -1702,9 +1798,9 @@ VIEWS.ar = (id) => {
     $("#arInfo").innerHTML = `<b>${ok ? "Correct." : "Not quite."}</b> <span class="small">${ok ? "" : "That point is the " + esc(m.parts.find(x => x[0] === pid)[1]) + ". "}The answer is <b>${want[1]}</b> (point ${m.parts.indexOf(want) + 1}).</span><p class="small">${want[3]}</p>`;
     q.i++; quizNext(); }
   function quizEnd() { const q = arState.quiz; arState.quiz = null; const pass = q.ok >= 3;
-    logEvent({ m: "lab", i: "ar-" + m.id + "-q", u: 2, c: pass, xp: 0, d: q.log.join(" "), ms: Date.now() - q.t0 });
+    logEvent({ m: "lab", i: "ar-" + m.id + "-q", u: m.u, c: pass, xp: 0, d: q.log.join(" "), ms: Date.now() - q.t0 });
     let msg = `<b>Score ${q.ok} / ${q.list.length}</b>`;
-    if (pass && !S.done["ar-" + m.id]) { S.done["ar-" + m.id] = today(); addXP(20, $("#arQuiz")); logEvent({ m: "lab", i: "ar-" + m.id, u: 2, c: true, xp: 20, d: q.ok + "/4" }); checkBadges(); save(); msg += " · +20 XP"; }
+    if (pass && !S.done["ar-" + m.id]) { S.done["ar-" + m.id] = today(); addXP(20, $("#arQuiz")); logEvent({ m: "lab", i: "ar-" + m.id, u: m.u, c: true, xp: 20, d: q.ok + "/4" }); checkBadges(); save(); msg += " · +20 XP"; }
     else if (!pass) msg += " · 3 correct are needed for XP.";
     $("#arQuiz").innerHTML = `${msg}<p class="small muted">Prompts are drawn at random from ${m.parts.length} parts each time.</p><button class="btn" id="arQStart">Try again</button>`; }
   $("#arQuiz").addEventListener("click", e => { if (e.target.id === "arQStart") { arState.quiz = { list: seededShuffle(m.parts, String(Math.random())).slice(0, 4), i: 0, ok: 0, log: [], t0: Date.now() }; quizNext(); } });
@@ -1735,6 +1831,31 @@ VIEWS.ar = (id) => {
       $("#dMsg").innerHTML = all ? "All three correct: Vpp = 4 div × 2 V × 10 = 80 V; Vrms = 80/(2√2) = 28.28 V; T = 5 × 200 µs = 1 ms, f = 1 kHz." : `${ok.map((o, i) => (o ? "✓ " : "✗ ") + ["Vpp", "Vrms", "f"][i]).join(" · ")}. Hint: count divisions peak to peak and per cycle, then apply the probe factor.`;
       logEvent({ m: "lab", i: "ar-dso-read", u: 2, c: all, xp: 0, d: v.join("/") });
       if (all && !S.done["ar-dso-read"]) { S.done["ar-dso-read"] = today(); addXP(15, $("#dChk")); logEvent({ m: "lab", i: "ar-dso-read", u: 2, c: true, xp: 15, d: "solved" }); save(); } };
+  }
+  if (U3CTL[m.id]) {
+    let cartoon = false; const btn = $("#arCartoon");
+    const upd = {
+      lvdt: () => { const x = +$("#arX").value; $("#arXv").textContent = x.toFixed(1) + " mm"; const e1 = 2.0 - 0.2 * x, e2 = 2.0 + 0.2 * x, vo = e2 - e1;
+        $("#arCalc").innerHTML = `Primary 5 V, 5 kHz. E<sub>S1</sub> = <b>${e1.toFixed(2)} V</b>, E<sub>S2</sub> = <b>${e2.toFixed(2)} V</b><br>V<sub>o</sub> = E<sub>S2</sub> − E<sub>S1</sub> = <b>${Math.abs(vo).toFixed(2)} V</b> (sensitivity 0.4 V/mm), ` + (Math.abs(x) < 0.05 ? "<b>null position</b>: V<sub>o</sub> ≈ 0 (residual voltage only)." : `phase <b>${x > 0 ? "0°" : "180°"}</b> with the primary: core moved towards ${x > 0 ? "S2" : "S1"}.`);
+        return ["Core", (x + 3) / 6]; },
+      loadcell: () => { const mk = +$("#arM").value; $("#arMv").textContent = mk.toFixed(1) + " kg"; const F = mk * 9.81, eps = 6 * F * 0.13 / (70e9 * 0.025 * 0.008 ** 2), vo = 10 * 2 * eps * 1000;
+        $("#arCalc").innerHTML = `Aluminium beam: E = 70 GPa, b = 25 mm, t = 8 mm, gauges at L = 130 mm from the load.<br>F = m·g = <b>${F.toFixed(1)} N</b> → ε = 6FL/(Ebt²) = <b>${(eps * 1e6).toFixed(0)} µε</b><br>Full bridge, GF = 2, V<sub>ex</sub> = 10 V: V<sub>o</sub> = V<sub>ex</sub>·GF·ε = <b>${vo.toFixed(2)} mV</b> (bending exaggerated in the model).`;
+        return ["Load", mk / 5]; },
+      bourdon: () => { const p = +$("#arP").value; $("#arPv").textContent = p.toFixed(1) + " bar";
+        $("#arCalc").innerHTML = `Gauge pressure ${p.toFixed(1)} bar = <b>${(p * 100).toFixed(0)} kPa</b>. Tip movement ∝ P: about <b>${(p * 0.4).toFixed(1)} mm</b> (exaggerated in the model); sector and pinion turn it into <b>${(p * 27).toFixed(0)}°</b> of pointer rotation (270° full scale).`;
+        return ["Pressure", p / 10]; },
+      emflow: () => { const v = +$("#arV").value; $("#arVv").textContent = v.toFixed(1) + " m/s"; const B = 0.01, D = 0.08, E = B * D * v, Q = Math.PI * D * D / 4 * v;
+        $("#arCalc").innerHTML = `B = 10 mT, D = 80 mm. E = B·D·v = <b>${(E * 1000).toFixed(2)} mV</b><br>Q = (πD²/4)·v = <b>${(Q * 1000).toFixed(1)} L/s</b> = ${(Q * 3600).toFixed(1)} m³/h`;
+        if (!cartoon) { if (mv.animationName !== "Flow") mv.animationName = "Flow"; mv.timeScale = Math.max(0.001, v / 1.5); v > 0 ? mv.play() : mv.pause(); } return null; } };
+    const ctlId = { lvdt: "#arX", loadcell: "#arM", bourdon: "#arP", emflow: "#arV" }[m.id];
+    const apply = () => { const r = upd[m.id](); if (r && !cartoon) pose(r[0], r[1]); };
+    const stopCartoon = () => { cartoon = false; btn.textContent = "▶ Play cartoon: apply the load"; mv.timeScale = 1; apply(); };
+    $(ctlId).oninput = () => { if (cartoon) stopCartoon(); else apply(); };
+    btn.onclick = () => { if (cartoon) return stopCartoon(); cartoon = true; btn.textContent = "■ Stop cartoon"; mv.animationName = "Cartoon"; mv.timeScale = 1; mv.currentTime = 0; mv.play();
+      $("#arInfo").innerHTML = `<b>Cartoon</b><p class="small">${m.cartoon} It loops until it is stopped; the 3D view can still be rotated.</p>`;
+      if (!S.done["ar-" + m.id + "-cartoon"]) { S.done["ar-" + m.id + "-cartoon"] = today(); logEvent({ m: "open", i: "ar-" + m.id + "-cartoon", u: m.u, xp: 0 }); save(); } };
+    mv.addEventListener("load", () => { apply(); setTimeout(() => { if (!cartoon) apply(); }, 400); }, { once: true });
+    upd[m.id]();
   }
 };
 
