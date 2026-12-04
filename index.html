@@ -224,7 +224,7 @@ model-viewer.nolbl .hs{display:none}
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101B23"/><path d="M12 44 A20 20 0 0 1 52 44" stroke="#7CFFB2" stroke-width="4" fill="none"/><line x1="32" y1="44" x2="46" y2="26" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#C8962E"/></svg>
     <span>MeasureQuest<small>EE236AI · BAJAJ BEST · RVCE</small></span></a>
-  <nav class="main"><a href="#home">Home</a><a href="#course">Course</a><a href="#labs">Labs</a><a href="#ar">3D/AR</a><a href="#watch">Watch</a><a href="#arena">Arena</a><a href="#cards">Formulas</a><a href="#board">Leaderboard</a></nav>
+  <nav class="main"><a href="#home">Home</a><a href="#course">Course</a><a href="#labs">Labs</a><a href="#ar">3D/AR</a><a href="#watch">Watch</a><a href="#arena">Arena</a><a href="#cards">Formulas</a><a href="#board">Leaderboard</a><a href="https://script.google.com/a/macros/rvce.edu.in/s/AKfycbyOIeKhDV6JXOVCqxMJIgyBBsthNStPOKJhA3tVHxAPjC0aI9Gv5z4m7aODHQLj0yQAEw/exec" target="_blank" rel="noopener">CIE Marks ↗</a></nav>
   <div class="hud"><span class="chip hide-m" id="hudRank">🔧 Trainee</span><span class="chip">⚡ <span id="hudXP">0</span></span><span class="chip" title="Current streak of correct answers">🔥 <span id="hudStreak">0</span></span>
     <button class="avatar" id="hudAvatar" onclick="location.hash='#me'" aria-label="My profile">👤</button></div>
 </div></header>
@@ -268,6 +268,10 @@ model-viewer.nolbl .hs{display:none}
   <div class="card" style="margin-top:14px"><div style="overflow-x:auto"><table class="plain cam" id="coCam" aria-label="CO to PO and PSO mapping"></table></div>
     <p class="small" style="margin:10px 0 0"><span class="lg c3">H</span> High (3) &nbsp; <span class="lg c2">M</span> Medium (2) &nbsp; <span class="lg c1">L</span> Low (1) &nbsp; – No correlation. The last row gives the course-level value (average of the mapped COs).</p>
     <p class="small muted" id="coCamSrc"></p></div>
+  <h2 style="margin-top:22px" id="cieMarks">CIE marks and CO attainment</h2>
+  <div class="card"><p style="margin-top:0">Enter the marks of each CIE component question by question, exactly as written on the evaluated answer script or laboratory record, and follow your own CO attainment against the course targets (65 % for CO1–CO4). Entries stay <b>Pending</b> until the faculty verifies them against the script; verified marks are locked. Quiz-1 and Quiz-2 marks are already loaded from Quiklrn.</p>
+    <p class="small muted">Sign in with your <b>@rvce.edu.in</b> Google account. Each student sees only their own marks; the class status page shows only who has entered marks, not the marks.</p>
+    <div class="row"><a class="btn" href="https://script.google.com/a/macros/rvce.edu.in/s/AKfycbyOIeKhDV6JXOVCqxMJIgyBBsthNStPOKJhA3tVHxAPjC0aI9Gv5z4m7aODHQLj0yQAEw/exec" target="_blank" rel="noopener">Open the CIE Marks Portal ↗</a></div></div>
   <h2 style="margin-top:22px">Knowledge profile (WK) addressed by the course</h2>
   <div class="card"><div style="overflow-x:auto"><table class="plain cam" id="coWkGrid" aria-label="Knowledge profile mapping"></table></div><table class="plain" id="coWk" style="margin-top:12px"></table></div>
   <h2 style="margin-top:22px">Programme outcomes and programme specific outcomes</h2><div id="coPos"></div>
