@@ -210,6 +210,8 @@ abbr{text-decoration:none;cursor:help}
 .hs{width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#B3261E;color:#fff;font:700 12px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.45);--min-hotspot-opacity:0.35}
 .hs.on{background:#1B5E20;transform:scale(1.25)}
 .arctl .btn.ghost.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.casebox{border-radius:10px;padding:10px 12px;margin:6px 0}.casebox.ok{background:rgba(46,125,50,.09);border-left:4px solid #2e7d32}.casebox.bad{background:rgba(192,57,43,.09);border-left:4px solid #c0392b}
+.casecard .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.casecard ul{padding-left:18px}.casecard li{margin:4px 0}
 .hs:focus-visible{outline:3px solid #ffd54f}
 model-viewer.nolbl .hs{display:none}
 .arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
@@ -1811,7 +1813,69 @@ const AR_MODELS = [
   ["elec", "Electrodes", "0m 0m 0.046m", "Two electrodes flush with the liner pick up the induced emf E = B·D·v. No moving parts and no obstruction: negligible pressure loss.", "Tap where the induced emf is picked up."],
   ["emf", "Induced emf E", "0m 0.002m 0.015m", "E = B·D·v is proportional to the average velocity, so volume flow Q = (π·D²/4)·v = (π·D/4B)·E. The output is linear.", "Tap the induced emf across the pipe."],
   ["flange", "Flanges", "-0.106m 0.045m 0.045m", "The meter is installed in-line between pipe flanges, with the pipe full and enough straight length upstream.", "Tap the flanges that connect the meter to the pipeline."],
-  ["tx", "Transmitter (converter)", "0m 0.114m 0.023m", "Amplifies the microvolt-to-millivolt emf, rejects noise and outputs flow rate and total, typically as 4–20 mA.", "Tap the converter that shows the flow rate."]] }
+  ["tx", "Transmitter (converter)", "0m 0.114m 0.023m", "Amplifies the microvolt-to-millivolt emf, rejects noise and outputs flow rate and total, typically as 4–20 mA.", "Tap the converter that shows the flow rate."]] },
+{ id: "flashadc", u: 2, icon: "⚡", name: "Flash ADC (3-bit)", sub: "Resistor ladder, seven comparators and an encoder: watch the thermometer code climb as the input ramps, and see why a flash ADC is the fastest.",
+  orbit: "0deg 82deg auto", autoplay: "Convert", parts: [
+  ["vin", "Input voltage Vin", "-0.165m 0m 0.004m", "The analog input, shown by the yellow marker on the 0–8 V scale. In the animation it ramps from 0 to 8 V, so every code appears in turn.", "Tap the analog input scale."],
+  ["vref", "Reference voltage Vref", "-0.11m 0.12m 0.002m", "Vref = 8 V sets the full scale. Every threshold is a fixed fraction of Vref, so an error in Vref scales every reading.", "Tap the reference voltage."],
+  ["ladder", "Resistor ladder", "-0.11m 0m 0.009m", "A chain of equal resistors divides Vref into thresholds 0.5, 1.5, … 6.5 V (half-LSB offset). Mismatch between resistors makes steps unequal (differential non-linearity).", "Tap the chain that sets the thresholds."],
+  ["comp", "Comparators (2ⁿ − 1)", "-0.03m 0.03m 0.007m", "Each comparator compares Vin with one threshold at the same instant. 3 bits need 7; 8 bits need 255 — so flash ADCs are fast but power-hungry.", "Tap the parallel comparators."],
+  ["therm", "Thermometer code", "0.02m -0.03m 0.012m", "All comparators whose threshold is below Vin switch on, from the bottom up, like mercury in a thermometer.", "Tap the outputs that form the thermometer code."],
+  ["enc", "Priority encoder", "0.085m 0.05m 0.009m", "Converts the thermometer code into binary: the number of comparators that are on is the output code.", "Tap the block that turns the thermometer code into binary."],
+  ["bits", "Output bits b2 b1 b0", "0.155m 0m 0.014m", "The 3-bit result. Code = round-down of Vin/LSB with the half-LSB offset; 1 LSB = Vref/2ⁿ = 1 V here.", "Tap the binary output."],
+  ["note", "Speed and cost", "0.15m -0.115m 0.001m", "One clock per conversion (nanoseconds): used in oscilloscopes and radar. The price is 2ⁿ − 1 comparators, so resolution is usually limited to 6–8 bits.", "Tap the note on comparator count."]] },
+{ id: "saradc", u: 2, icon: "🎯", name: "SAR ADC (successive approximation)", sub: "Sample-and-hold, comparator, SAR register and DAC: watch the binary search test one bit per clock until the code matches the input.",
+  orbit: "0deg 82deg auto", autoplay: "Convert", parts: [
+  ["sh", "Sample-and-hold (S/H)", "-0.14m 0.03m 0.009m", "Takes a sample of Vin and holds it constant while the bits are found. Without it a changing input would corrupt the result.", "Tap the block that freezes the input."],
+  ["cap", "Hold capacitor", "-0.14m -0.02m 0.013m", "Stores the sampled voltage during the conversion. Leakage (droop) must be small over the n clock cycles.", "Tap the capacitor that stores the sample."],
+  ["comp", "Comparator", "-0.04m 0.03m 0.007m", "Compares the held Vin with the DAC output. Its red LED is on when Vin > V<sub>DAC</sub>, meaning the trial bit is kept.", "Tap the comparator."],
+  ["sar", "SAR register (logic)", "0.08m 0.075m 0.009m", "Sets the next bit to 1 as a trial, then keeps or clears it according to the comparator: a binary search, MSB first.", "Tap the logic that performs the binary search."],
+  ["bits", "Result bits b3…b0", "0.08m 0.112m 0.012m", "Green LEDs show the bits being tried and kept. After 4 clocks the code is 1010 = 10 → 10 × 0.3125 = 3.125 V.", "Tap the result bits."],
+  ["dac", "DAC", "0.08m -0.03m 0.009m", "Converts the trial code back into a voltage V<sub>DAC</sub> = code × Vref/2ⁿ for the comparator.", "Tap the converter that feeds the trial voltage back."],
+  ["vinbar", "Held input (blue bar)", "-0.14m -0.09m 0.019m", "Vin = 3.30 V of a 5 V full scale, held constant during the conversion.", "Tap the bar showing the held input."],
+  ["dacbar", "DAC output (orange bar)", "0.16m -0.09m 0.019m", "Jumps to 2.5, 3.75, 3.125 and 3.4375 V on the four trials, closing in on Vin from above and below.", "Tap the bar showing the trial voltage."],
+  ["table", "Step table", "-0.095m -0.055m 0.001m", "n bits need n clock cycles: 8 bits at 1 MHz take 8 µs. SAR ADCs are the usual choice in microcontrollers (8–16 bits, up to a few MS/s).", "Tap the table of conversion steps."]] },
+{ id: "dualslopeadc", u: 2, icon: "📐", name: "Dual-slope ADC", sub: "Integrate Vin for a fixed time, then de-integrate with −Vref and count: the counts give Vin, and mains hum cancels. The heart of every DMM.",
+  orbit: "0deg 82deg auto", autoplay: "Convert", parts: [
+  ["sw", "Input switch", "-0.14m 0.03m 0.014m", "Connects Vin to the integrator for the fixed time T1, then switches to −Vref for the run-down time T2 (watch the lever move).", "Tap the switch that selects Vin or −Vref."],
+  ["int", "Integrator", "-0.06m 0.03m 0.007m", "An op-amp with a capacitor in feedback. Its output ramps with a slope proportional to the input voltage.", "Tap the integrator."],
+  ["cap", "Integrating capacitor", "-0.06m 0.065m 0.013m", "Its value and the resistor cancel out of the result: only the ratio of counts matters.", "Tap the integrating capacitor."],
+  ["comp", "Zero-crossing comparator", "0.01m 0.03m 0.007m", "Detects when the integrator output returns to zero during the run-down, which stops the counter.", "Tap the comparator that ends the run-down."],
+  ["ctl", "Control logic and counter", "0.1m 0.03m 0.009m", "Counts N1 = 2000 clock pulses for T1, then counts N2 during the run-down. Vin = Vref × N2/N1.", "Tap the control logic and counter."],
+  ["count", "N2 count (green bar)", "0.1m 0.068m 0.009m", "Grows during the run-down: 1500 counts for Vin = 0.750 V.", "Tap the growing count."],
+  ["graph", "Integrator output graph", "-0.06m -0.075m 0.004m", "Run-up for a fixed time with slope ∝ Vin, run-down with a fixed slope (−Vref). A larger Vin climbs higher and takes longer to come down: T2 ∝ Vin.", "Tap the graph of the integrator output."],
+  ["disp", "Display", "0.12m -0.07m 0.004m", "Shows 0.750 V. With T1 = 20 ms (one mains cycle) any 50 Hz hum integrates to zero.", "Tap the display."]] },
+{ id: "wheatstone", u: 3, icon: "⚖️", name: "Wheatstone bridge", sub: "Ratio arms P and Q, unknown R, decade S and a centre-zero galvanometer: turn S until the needle settles at zero and find R = S·P/Q.",
+  orbit: "0deg 78deg auto", autoplay: "Balance", parts: [
+  ["P", "Ratio arm P", "-0.05m 0.0475m 0.013m", "A precision resistor (here 1000 Ω, 0.05 %). With Q it sets the ratio P/Q that multiplies the decade setting.", "Tap ratio arm P."],
+  ["Q", "Ratio arm Q", "0.05m 0.0475m 0.013m", "The second ratio arm (1000 Ω). Choosing P/Q = 10, 1, 0.1 … extends the range of the bridge.", "Tap ratio arm Q."],
+  ["R", "Unknown resistance R", "-0.05m -0.0475m 0.013m", "The resistance being measured, for example an RTD or a strain gauge. At balance R = S × P/Q.", "Tap the unknown resistance."],
+  ["S", "Standard arm S", "0.05m -0.0475m 0.013m", "A variable standard resistance (decade box). It is adjusted until no current flows in the galvanometer.", "Tap the standard arm."],
+  ["knob", "Decade knob", "0.135m -0.075m 0.025m", "Turning the knob changes S in steps. In the animation it turns while the needle swings, overshoots and settles at zero.", "Tap the knob used to balance the bridge."],
+  ["galvo", "Centre-zero galvanometer", "0.02m -0.02m 0.021m", "Detects the tiny current between D and B. At balance V<sub>D</sub> = V<sub>B</sub> and the needle rests at zero; its accuracy does not enter the result.", "Tap the null detector."],
+  ["E", "Excitation source E", "-0.16m 0m 0.027m", "Supplies the bridge between A and C. Its exact value does not matter at balance, but too high a value heats the resistors.", "Tap the supply."],
+  ["arm", "Detector arm D–B", "-0.07m 0m 0.008m", "The yellow dots show current in the detector arm. They shrink and vanish as the bridge balances.", "Tap the detector arm."],
+  ["eq", "Balance condition", "0.14m 0.1m 0.001m", "P/Q = R/S. The accuracy of R depends only on the accuracy of P, Q and S (null method).", "Tap the balance equation."]] },
+{ id: "orifice", u: 3, icon: "🚰", name: "Orifice meter", sub: "A thin plate with a sharp-edged hole, pressure taps and a U-tube manometer: the flow speeds up through the hole and the pressure drop gives the flow rate.",
+  orbit: "10deg 78deg auto", autoplay: "Flow", parts: [
+  ["plate", "Orifice plate (β = d/D = 0.5)", "0m 0.062m 0.011m", "A thin plate with a concentric sharp-edged hole, clamped between flanges. The tab is stamped IN on the upstream side; fitting it backwards changes Cd.", "Tap the plate that restricts the flow."],
+  ["flange", "Flanges", "-0.008m 0.035m 0.03m", "Hold the plate centred in the pipe. Gaskets must not protrude into the bore.", "Tap the flanges that hold the plate."],
+  ["up", "Upstream tap (1 D before)", "-0.06m -0.036m 0.005m", "Senses the higher pressure P₁ before the plate.", "Tap the high-pressure tap."],
+  ["down", "Downstream tap (D/2 after)", "0.03m -0.036m 0.005m", "Senses the lower pressure P₂ near the vena contracta.", "Tap the low-pressure tap."],
+  ["mano", "U-tube manometer (mercury under water)", "0.03m -0.16m 0.006m", "The higher upstream pressure pushes the mercury down in its limb. ΔP = (ρ<sub>Hg</sub> − ρ<sub>water</sub>)·g·h.", "Tap the manometer."],
+  ["h", "Reading h", "0.06m -0.08m 0m", "The difference in mercury levels. h = 162 mm corresponds to ΔP = 20 kPa.", "Tap the manometer scale."],
+  ["vc", "Vena contracta", "0.02m 0m 0.031m", "Just downstream of the plate the jet is narrowest and fastest (watch the particles), so the pressure is lowest there.", "Tap the narrowest, fastest part of the jet."],
+  ["eddy", "Eddies (permanent loss)", "0.06m 0.024m 0.031m", "Turbulent eddies behind the plate waste energy: about 70 % of ΔP is lost permanently for β = 0.5.", "Tap the eddies that cause the permanent pressure loss."],
+  ["straight", "Upstream straight pipe", "-0.18m 0m 0.031m", "At least 10–20 D of straight pipe upstream gives a fully developed velocity profile; bends and valves too close cause errors.", "Tap the straight pipe before the meter."]] },
+{ id: "venturi", u: 3, icon: "⏳", name: "Venturi meter", sub: "Converging cone, throat and long diffuser with piezometer tubes: the flow speeds up in the throat, the water column drops, and most of the pressure is recovered.",
+  orbit: "10deg 78deg auto", autoplay: "Flow", parts: [
+  ["conv", "Converging cone (about 21°)", "-0.11m 0m 0.024m", "Accelerates the flow smoothly from the pipe to the throat, with almost no loss.", "Tap the converging section."],
+  ["throat", "Throat (d = D/2)", "-0.054m 0m 0.016m", "Highest velocity and lowest pressure. Continuity: A₁v₁ = A₂v₂, so v₂ = 4v₁ for d = D/2.", "Tap the throat."],
+  ["div", "Diffuser (about 10°)", "0.05m 0m 0.024m", "A long, gentle cone that slows the flow and recovers 85–90 % of the pressure drop.", "Tap the section that recovers pressure."],
+  ["inlet", "Inlet piezometer", "-0.185m 0.12m 0.007m", "The water column shows the inlet pressure head P₁/ρg.", "Tap the inlet pressure tube."],
+  ["throatTube", "Throat piezometer", "-0.054m 0.12m 0.007m", "Its column is lower because the throat pressure is lower (Bernoulli).", "Tap the throat pressure tube."],
+  ["h", "Head difference h", "-0.08m 0.15m -0.009m", "ΔP = ρ·g·h for water columns open to air. Q = Cd·A₂·√(2ΔP/ρ)/√(1 − β⁴), with Cd ≈ 0.98.", "Tap the head difference."],
+  ["inflow", "Inlet section", "-0.2m -0.02m 0.025m", "Full-bore inlet; like the orifice, the venturi needs straight pipe upstream, though less.", "Tap the inlet section."]] }
 ];
 
 /* ---------- Unit I 3D models: interactive panels ---------- */
@@ -1884,6 +1948,217 @@ const U1CTL = {
         $("#lMsg").innerHTML = all ? "Correct order. Work starts only after verification; to restore, remove tools, account for everyone, then each worker removes his or her own lock" + u1Win("ar-loto-order", 15, $("#lChk")) + "." : `${right} of ${order.length} steps are in the right place. Hint: you cannot verify zero energy before you isolate and lock.`; };
       draw(); } }
 };
+/* ---------- Panels for the flow meters, Wheatstone bridge and ADC models ---------- */
+let u2Anim = null;
+const stopAnim = () => { if (u2Anim) { clearInterval(u2Anim); u2Anim = null; } };
+const alive = el => el && document.body.contains(el);
+Object.assign(U1CTL, {
+  orifice: { html: `<div class="card arctl"><b>Orifice calculator</b><p class="small">D = 100 mm, d = 50 mm (β = 0.5), Cd = 0.61, water. Transmitter span 0–50 kPa.</p>
+      <div class="row"><span class="small" style="width:110px">ΔP</span><input type="range" id="oP" min="0.5" max="50" value="20" step="0.5" style="flex:1" aria-label="Differential pressure in kilopascals"><b id="oPv">20.0 kPa</b></div>
+      <div class="small" id="oCalc"></div></div>`,
+    init() { const A2 = Math.PI * 0.05 ** 2 / 4, Ev = 1 / Math.sqrt(1 - 0.5 ** 4), Qf = dp => 0.61 * A2 * Ev * Math.sqrt(2 * dp * 1000 / 1000);
+      const upd = () => { const dp = +$("#oP").value; $("#oPv").textContent = dp.toFixed(1) + " kPa"; const Q = Qf(dp), Qmax = Qf(50), tru = Q / Qmax * 100, lin = dp / 50 * 100;
+        $("#oCalc").innerHTML = `Q = Cd·A₂·√(2ΔP/ρ)/√(1−β⁴) = <b>${(Q * 3600).toFixed(1)} m³/h</b> (pipe velocity ${(Q / (Math.PI * 0.01 / 4)).toFixed(2)} m/s)<br>Mercury-under-water manometer: h = ΔP/((13600−1000)·g) = <b>${(dp * 1000 / (12600 * 9.81) * 1000).toFixed(0)} mm</b><br>Permanent loss ≈ (1 − β<sup>1.9</sup>)·ΔP = ${((1 - 0.5 ** 1.9) * dp).toFixed(1)} kPa<br>True flow = <b>${tru.toFixed(0)} %</b> of maximum · DP read linearly (no √ extraction) would show <b style="color:#c0392b">${lin.toFixed(0)} %</b>` + (dp < 3.2 ? `<br><span style="color:#c77800">Below about 25 % flow (6 % of ΔP span) the square-root law gives poor resolution: choose a smaller orifice or a second transmitter.</span>` : ""); };
+      $("#oP").oninput = upd; upd(); } },
+  venturi: { html: `<div class="card arctl"><b>Venturi calculator</b><p class="small">D = 100 mm, d = 50 mm, Cd = 0.98, water, inlet pressure 150 kPa absolute.</p>
+      <div class="row"><span class="small" style="width:110px">ΔP</span><input type="range" id="vP" min="1" max="149" value="20" step="1" style="flex:1" aria-label="Differential pressure in kilopascals"><b id="vPv">20 kPa</b></div>
+      <div class="small" id="vCalc"></div></div>`,
+    init() { const A2 = Math.PI * 0.05 ** 2 / 4, Ev = 1 / Math.sqrt(1 - 0.5 ** 4), Q = (cd, dp) => cd * A2 * Ev * Math.sqrt(2 * dp);
+      const upd = () => { const dp = +$("#vP").value; $("#vPv").textContent = dp + " kPa"; const qv = Q(0.98, dp * 1000), qo = Q(0.61, dp * 1000), pt = 150 - dp;
+        $("#vCalc").innerHTML = `Venturi: Q = <b>${(qv * 3600).toFixed(1)} m³/h</b> · same ΔP on the orifice: ${(qo * 3600).toFixed(1)} m³/h<br>Water columns: h = ΔP/(ρg) = <b>${(dp * 1000 / 9810).toFixed(2)} m</b><br>Throat velocity ${(qv / A2).toFixed(1)} m/s · throat pressure <b>${pt.toFixed(0)} kPa abs</b>` +
+          (pt <= 3.2 ? `<br><b style="color:#c0392b">Throat pressure at or below the vapour pressure of water (3.2 kPa at 25 °C): cavitation — the reading is wrong and the throat erodes.</b>` : pt < 20 ? `<br><span style="color:#c77800">Approaching cavitation: keep the throat well above 3.2 kPa abs.</span>` : `<br><span class="muted">Permanent loss only about 10–15 % of ΔP (orifice: about 73 %).</span>`); };
+      $("#vP").oninput = upd; upd(); } },
+  wheatstone: { html: `<div class="card arctl"><b>Balance the bridge</b><p class="small">P = Q = 1000 Ω, unknown R = 1200 Ω, E = 5 V, galvanometer 100 Ω.</p>
+      <div class="row"><span class="small" style="width:110px">Decade S</span><input type="range" id="wS" min="900" max="1500" value="1000" step="1" style="flex:1" aria-label="Decade resistance S in ohms"><b id="wSv">1000 Ω</b></div>
+      <label class="small"><input type="checkbox" id="wLead"> Connect R through 2 × 0.5 Ω leads (2-wire)</label>
+      <svg id="wG" viewBox="0 0 220 120" style="width:220px;display:block;margin:6px 0"></svg><div class="small" id="wCalc"></div></div>`,
+    init() { const P = 1000, Qr = 1000, E = 5, Rg = 100;
+      const upd = () => { const S = +$("#wS").value, R = 1200 + ($("#wLead").checked ? 1 : 0); $("#wSv").textContent = S + " Ω";
+        const Vth = E * (R / (P + R) - S / (Qr + S)), Rth = P * R / (P + R) + Qr * S / (Qr + S), Ig = Vth / (Rth + Rg) * 1e6;
+        const ang = Math.max(-60, Math.min(60, Ig * 0.5)), rad = (ang - 90) * Math.PI / 180;
+        $("#wG").innerHTML = `<path d="M30 100 A80 80 0 0 1 190 100" fill="none" stroke="currentColor" opacity=".35" stroke-width="2"/><text x="110" y="20" font-size="11" text-anchor="middle" fill="currentColor">0</text><text x="26" y="96" font-size="11" fill="currentColor">−</text><text x="188" y="96" font-size="11" fill="currentColor">+</text><line x1="110" y1="100" x2="${110 + 78 * Math.cos(rad)}" y2="${100 + 78 * Math.sin(rad)}" stroke="#c0392b" stroke-width="3"/><circle cx="110" cy="100" r="5" fill="currentColor"/>`;
+        const bal = Math.abs(Ig) < 0.45;
+        $("#wCalc").innerHTML = `V<sub>D</sub> − V<sub>B</sub> = <b>${(Vth * 1000).toFixed(2)} mV</b>, I<sub>g</sub> = <b>${Ig.toFixed(2)} µA</b><br>` + (bal ? `<b style="color:#2e7d32">Balanced: R = S × P/Q = ${S} Ω</b>` + ($("#wLead").checked ? ` — <b style="color:#c0392b">but 1 Ω of this is lead resistance; the true R is 1200 Ω. Use a 3-wire connection.</b>` : "") : "Turn S until the needle rests at zero.");
+      };
+      $("#wS").oninput = upd; $("#wLead").onchange = upd; upd(); } },
+  flashadc: { html: `<div class="card arctl"><b>Try the flash ADC</b><p class="small">3 bits, Vref = 8 V, thresholds 0.5 … 6.5 V.</p>
+      <div class="row"><span class="small" style="width:80px">Vin</span><input type="range" id="fV" min="0" max="10" value="5.3" step="0.1" style="flex:1" aria-label="Input voltage"><b id="fVv">5.3 V</b></div>
+      <svg id="fSvg" viewBox="0 0 300 150" style="width:100%;max-width:420px"></svg><div class="small" id="fCalc"></div></div>`,
+    init() { const upd = () => { const v = +$("#fV").value; $("#fVv").textContent = v.toFixed(1) + " V"; let n = 0, g = "";
+        for (let k = 0; k < 7; k++) { const th = k + 0.5, on = v > th; if (on) n++; const y = 135 - k * 18;
+          g += `<text x="10" y="${y + 4}" font-size="10" fill="currentColor">${th.toFixed(1)} V</text><polygon points="60,${y - 7} 60,${y + 7} 78,${y}" fill="${on ? "#c0392b" : "#888"}"/><circle cx="95" cy="${y}" r="6" fill="${on ? "#ff5a3c" : "#5a2020"}"/>`; }
+        const code = n.toString(2).padStart(3, "0");
+        g += `<rect x="130" y="20" width="60" height="120" rx="6" fill="#333"/><text x="160" y="84" font-size="11" fill="#fff" text-anchor="middle">encoder</text><text x="205" y="70" font-size="26" font-weight="700" fill="currentColor">${code}</text><text x="205" y="95" font-size="12" fill="currentColor">= ${n} → ${n} V</text>`;
+        $("#fSvg").innerHTML = g;
+        $("#fCalc").innerHTML = (v > 7.5 ? `<b style="color:#c0392b">Vin is above the top threshold range: the output is stuck at 111 (clipping). Keep Vin below Vref.</b><br>` : "") + `${n} comparators on (thermometer code) → binary ${code}. Quantisation error = ${(n - v).toFixed(1)} V (±½ LSB inside the range).<br><span class="muted">8 bits would need 2⁸ − 1 = 255 comparators.</span>`; };
+      $("#fV").oninput = upd; upd(); } },
+  saradc: { html: `<div class="card arctl"><b>Watch the binary search</b><p class="small">4 bits, Vref = 5 V (LSB 0.3125 V). Set Vin and press Convert.</p>
+      <div class="row"><span class="small" style="width:80px">Vin</span><input type="range" id="sV" min="0" max="4.99" value="3.3" step="0.01" style="flex:1" aria-label="Input voltage"><b id="sVv">3.30 V</b></div>
+      <div class="row"><button class="btn" id="sGo">▶ Convert</button></div>
+      <svg id="sSvg" viewBox="0 0 300 140" style="width:100%;max-width:420px;margin-top:6px"></svg><div class="small" id="sCalc"></div></div>`,
+    init() { stopAnim();
+      const run = (animate) => { stopAnim(); const v = +$("#sV").value; $("#sVv").textContent = v.toFixed(2) + " V"; let code = 0; const steps = [];
+        for (let b = 3; b >= 0; b--) { const tr = code | (1 << b), vd = tr * 5 / 16, keep = v >= vd; steps.push([tr, vd, keep]); if (keep) code = tr; }
+        const draw = k => { const y = x => 120 - x / 5 * 110; let g = `<line x1="20" y1="${y(v)}" x2="290" y2="${y(v)}" stroke="#1f6fb2" stroke-width="2" stroke-dasharray="5 3"/><text x="22" y="${y(v) - 4}" font-size="10" fill="#1f6fb2">Vin ${v.toFixed(2)} V</text><line x1="20" y1="120" x2="290" y2="120" stroke="currentColor" opacity=".4"/>`;
+          steps.slice(0, k).forEach(([tr, vd, keep], i) => { const x = 50 + i * 60; g += `<rect x="${x}" y="${y(vd)}" width="34" height="${120 - y(vd)}" fill="${keep ? "#2e7d32" : "#c0392b"}" opacity=".8"/><text x="${x + 17}" y="${y(vd) - 4}" font-size="9" text-anchor="middle" fill="currentColor">${tr.toString(2).padStart(4, "0")}</text><text x="${x + 17}" y="134" font-size="9" text-anchor="middle" fill="currentColor">${keep ? "keep" : "clear"}</text>`; });
+          $("#sSvg").innerHTML = g;
+          $("#sCalc").innerHTML = steps.slice(0, k).map(([tr, vd, keep], i) => `Step ${i + 1}: try ${tr.toString(2).padStart(4, "0")} → V<sub>DAC</sub> = ${vd.toFixed(4)} V ${keep ? "≤" : ">"} Vin → <b>${keep ? "keep" : "clear"}</b>`).join("<br>") + (k === 4 ? `<br><b>Result ${code.toString(2).padStart(4, "0")} = ${code} → ${(code * 5 / 16).toFixed(4)} V</b> (error ${(code * 5 / 16 - v).toFixed(3)} V, less than 1 LSB). 4 clocks; 8 bits → 8 clocks (8 µs at 1 MHz).` : ""); };
+        if (!animate) return draw(4);
+        let k = 0; draw(0); const el = $("#sSvg"); u2Anim = setInterval(() => { if (!alive(el)) return stopAnim(); k++; draw(k); if (k >= 4) stopAnim(); }, 900); };
+      $("#sV").oninput = () => run(false); $("#sGo").onclick = () => run(true); run(false); } },
+  dualslopeadc: { html: `<div class="card arctl"><b>Run a dual-slope conversion</b><p class="small">N1 = 2000 counts at 100 kHz, Vref = 1.000 V, 10 mV-peak 50 Hz hum on the input.</p>
+      <div class="row"><span class="small" style="width:80px">Vin</span><input type="range" id="dV" min="0.05" max="1.95" value="0.75" step="0.005" style="flex:1" aria-label="Input voltage"><b id="dVv">0.750 V</b></div>
+      <div class="row small" style="gap:6px">T1: <button class="btn ghost on" data-t1="20">20 ms</button><button class="btn ghost" data-t1="15">15 ms</button><button class="btn" id="dGo" style="margin-left:auto">▶ Convert</button></div>
+      <svg id="dSvg" viewBox="0 0 300 130" style="width:100%;max-width:420px;margin-top:6px"></svg><div class="small" id="dCalc"></div></div>`,
+    init() { stopAnim(); let T1 = 20;
+      const run = animate => { stopAnim(); const v = +$("#dV").value; $("#dVv").textContent = v.toFixed(3) + " V";
+        const ph = Math.random() * 2 * Math.PI, w = 2 * Math.PI * 50, A = 0.010, hum = A * (Math.cos(ph) - Math.cos(ph + w * T1 / 1000)) / (w * T1 / 1000);
+        const N1 = T1 * 100, vin = v + hum, N2 = Math.round(N1 * vin), T2 = N2 / 100, disp = N2 / N1;
+        const X = t => 20 + t / 60 * 270, Y = q => 115 - q / 2 * 100;
+        const draw = f => { const tt = f * (T1 + T2); const pk = vin * T1 / 20; // integrator peak in V·(20 ms units)
+          const yAt = t => t <= T1 ? vin * t / 20 : Math.max(0, pk - (t - T1) / 20);
+          let pts = ""; for (let t = 0; t <= tt + 1e-9; t += Math.max(0.25, (T1 + T2) / 120)) pts += `${X(t).toFixed(1)},${Y(yAt(t)).toFixed(1)} `;
+          $("#dSvg").innerHTML = `<line x1="20" y1="115" x2="295" y2="115" stroke="currentColor" opacity=".4"/><line x1="${X(T1)}" y1="10" x2="${X(T1)}" y2="115" stroke="currentColor" opacity=".25" stroke-dasharray="3 3"/><text x="${X(T1 / 2)}" y="125" font-size="9" text-anchor="middle" fill="currentColor">T1 = ${T1} ms</text><text x="${X(T1 + T2 / 2)}" y="125" font-size="9" text-anchor="middle" fill="currentColor">T2 = ${T2.toFixed(2)} ms</text><polyline points="${pts}" fill="none" stroke="#c77800" stroke-width="2.5"/><circle cx="${X(tt)}" cy="${Y(yAt(tt))}" r="4" fill="#c0392b"/>`;
+          if (f >= 1) $("#dCalc").innerHTML = `N2 = N1 × Vin/Vref = <b>${N2} counts</b> → display <b>${disp.toFixed(3)} V</b> (true ${v.toFixed(3)} V)<br>Hum contribution after integrating over T1: <b>${(hum * 1000).toFixed(2)} mV = ${Math.round(hum / 0.0005)} counts</b> ` + (T1 === 20 ? `<span style="color:#2e7d32">— T1 is exactly one mains cycle, so the hum cancels.</span>` : `<span style="color:#c0392b">— T1 is not a multiple of 20 ms: the error depends on the hum phase (up to ±3 mV ≈ ±6 counts). Press Convert again to see it change.</span>`) + `<br>Conversion time T1 + T2 = ${(T1 + T2).toFixed(1)} ms`; };
+        if (!animate) return draw(1);
+        let f = 0; const el = $("#dSvg"); $("#dCalc").innerHTML = "Integrating…"; u2Anim = setInterval(() => { if (!alive(el)) return stopAnim(); f = f + 0.025 >= 0.999 ? 1 : f + 0.025; draw(f); if (f >= 1) stopAnim(); }, 40); };
+      $$("[data-t1]").forEach(b => b.onclick = () => { T1 = +b.dataset.t1; $$("[data-t1]").forEach(x => x.classList.toggle("on", x === b)); run(true); });
+      $("#dV").oninput = () => run(false); $("#dGo").onclick = () => run(true); run(false); } }
+});
+/* ---------- Case studies for every 3D model: correct vs wrong measurement ---------- */
+const CASES = {
+  vernier: { t: "Quality check of a turned shaft", ctx: "Drawing: Ø 23.25 ± 0.04 mm (accept 23.21–23.29 mm). Caliper least count 0.02 mm, zero error +0.08 mm (jaws closed, 4th division coincides, vernier zero to the right).",
+    st: ["Resolution = least count = 0.02 mm (smallest change the caliper can show)", "Repeatability: five readings 23.34, 23.32, 23.34, 23.36, 23.34 mm → mean 23.340 mm, spread 0.04 mm, standard deviation s = 0.014 mm", "Systematic error (zero error) = +0.08 mm → corrected value = 23.34 − 0.08 = 23.26 mm", "Accuracy check on a 25.00 mm gauge block (after zero correction): reads 25.02 mm → error +0.02 mm = 1 least count"],
+    dy: ["A caliper is a zero-order instrument: no lag, the reading is available at once", "But the job itself changes: shaft taken off the lathe 25 °C above room temperature, cooling with τ ≈ 4 min", "Measured after 1 min: remaining ΔT = 25·e<sup>−1/4</sup> = 19.5 °C → expansion ΔL = 23.3 mm × 11.5×10⁻⁶/°C × 19.5 °C = 0.005 mm (below one least count)", "Same delay on a 150 mm job: ΔL = 0.034 mm (almost 2 least counts) → wait about 5τ (20 min) before measuring long jobs"],
+    ok: ["Zero checked first, jaws closed with the thumb roller (light, even pressure), jaws square to the axis, mean of five readings, zero error subtracted.", "23.26 mm → inside 23.21–23.29 mm → <b>part accepted (correct decision)</b>"],
+    bad: ["Zero error ignored and the jaws squeezed hard with the hand, slightly tilted on the job.", "23.34 mm recorded → outside the limit → <b>good part rejected</b>. Tilted jaws always read larger than the true diameter."],
+    rule: ["the zero error is subtracted with its sign, the jaws sit square with light pressure, and the job is at room temperature", "the zero error is ignored, the jaws are forced or tilted, parallax is present, or a long job is measured while still hot"] },
+  earthtester: { t: "Earth-pit test at a substation", ctx: "Design limit for the earth electrode: 5 Ω. True electrode resistance 4.00 Ω, soil ρ = 100 Ω·m, E–C distance D = 30 m, AC test current 10 mA.",
+    st: ["Tester accuracy ±(2 % of reading + 3 digits), resolution 0.01 Ω: at 4.01 Ω → ±(0.08 + 0.03) = ±0.11 Ω", "Readings with P at 52 %, 62 % and 72 % of D: 3.56 Ω, 4.01 Ω, 4.63 Ω (fall-of-potential model)", "Deviation from the 62 % value: −11 % and +15 % → curve is not flat → move C further away (larger D) and repeat", "Sensitivity of the reading to P position is the reason for the 62 % rule: there the E and C terms cancel"],
+    dy: ["The tester filters the measured voltage digitally; time constant τ ≈ 0.5 s", "Read at 0.5 s after pressing TEST: only 1 − e<sup>−1</sup> = 63 % of the final value is shown", "Within 1 % after 4.6τ = 2.3 s → hold TEST until the reading is steady", "Slow (seasonal) change: dry-season soil can raise ρ several times, so the same pit is re-tested in the dry season"],
+    ok: ["Electrode disconnected from the earth bus, D = 30 m in a straight line, P at 62 % and checked at 52 % and 72 %, reading taken after it settles.", "4.01 ± 0.11 Ω ≤ 5 Ω → <b>pit accepted</b>"],
+    bad: ["Earth bus left connected (parallel paths ≈ 1.5 Ω), or P placed at 90 % of D close to C.", "With the bus connected: 4.0 Ω ∥ 1.5 Ω = <b>1.09 Ω — looks excellent but hides the real pit</b>. With P at 90 %: <b>8.19 Ω — false failure</b>."],
+    rule: ["the electrode is isolated, C is far enough away, P is at 62 % and the 52 %/72 % check agrees within about 5 %, and the reading has settled", "parallel earth paths are left connected, P is too close to E or C, or the reading is noted before it settles"] },
+  megger: { t: "Insulation test of a 415 V motor after storage", ctx: "Random-wound 415 V motor stored through the monsoon. IEEE 43 minimum 1-minute insulation resistance for such windings: 5 MΩ (corrected to 40 °C). Test voltage 500 V DC.",
+    st: ["1-minute reading at 30 °C winding temperature: R<sub>1</sub> = 120 MΩ", "Temperature correction (resistance roughly halves for every 10 °C rise): R<sub>40</sub> = 120 × 0.5<sup>(40−30)/10</sup> = 60 MΩ ≥ 5 MΩ", "Leakage current at 500 V: I = 500 / 120 MΩ = 4.17 µA", "Tester accuracy ±5 % of reading → 60 ± 3 MΩ: well above the limit"],
+    dy: ["The reading rises with time because of capacitive charging and dielectric absorption currents", "R at 15 s = 70 MΩ, at 1 min = 120 MΩ, at 10 min = 300 MΩ", "Polarisation index PI = R<sub>10</sub>/R<sub>1</sub> = 300/120 = 2.5 → good (2–4)", "After the test the winding stays charged: discharge it for at least as long as the test lasted before touching"],
+    ok: ["Terminal box cleaned and dried, 500 V selected, guard lead on the terminal-board surface, readings at 1 and 10 min, temperature noted, winding discharged afterwards.", "60 MΩ at 40 °C and PI 2.5 → <b>motor fit for service</b>"],
+    bad: ["Wet, dusty terminal board tested without the guard, reading taken at 15 s; or 5 kV applied to the 415 V motor.", "Surface leakage plus the early reading gives about <b>3.5 MΩ — false failure</b>; 5 kV can <b>damage healthy insulation</b>."],
+    rule: ["the test voltage suits the rating, the surface is clean or guarded, readings are taken at 1 and 10 min and corrected to 40 °C", "the reading is taken in the first seconds, surface leakage is not guarded, the voltage is too high, or temperature is ignored"] },
+  deadweight: { t: "Calibrating a 0–10 bar Class 1.0 gauge", ctx: "Piston area 1 cm². Class 1.0 allows ±0.10 bar. The laboratory is in Bengaluru: local g = 9.78 m/s² (not 9.81).",
+    st: ["True pressure P = m·g/A: 6.0 kg → 6.0 × 9.78 / 10⁻⁴ = 5.868 bar (9.81 would give 5.886 bar, 0.3 % high)", "Rising readings at 2/4/6/8/10 kg: errors +0.036, +0.051, +0.067, +0.083, +0.098 bar (using g = 9.81 for the comparison)", "Hysteresis (falling − rising) = 0.05 bar = 0.5 % of span at every point", "Sensitivity of the gauge: 270° / 10 bar = 27° per bar; falling error at 10 kg = +0.148 bar → outside Class 1.0"],
+    dy: ["The pointer behaves as a second-order system: ω<sub>n</sub> ≈ 20 rad/s, ζ ≈ 0.4", "Overshoot after a pressure step: M<sub>p</sub> = e<sup>−ζπ/√(1−ζ²)</sup> = 25 %", "Settling (2 %) ≈ 4/(ζω<sub>n</sub>) = 0.5 s → read 2–3 s after the piston floats, never while pumping", "Weights are spun gently so the piston floats freely; a stuck piston gives a slow drift instead of a steady value"],
+    ok: ["Local g used, gauge at the same height as the piston base (or head correction applied), weights spun, readings rising and falling after the pointer settles.", "Gauge errors recorded with hysteresis; falling run fails at the top of the range → <b>gauge adjusted and re-tested</b>"],
+    bad: ["Standard g = 9.81 used, gauge mounted 0.3 m above the piston without correction, readings taken while still turning the handwheel.", "+0.3 % gravity error, head error 870 × 9.78 × 0.3 = 2550 Pa = <b>0.026 bar</b>, plus up to <b>25 % overshoot</b> → wrong calibration certificate"],
+    rule: ["local g and head corrections are applied, the piston floats freely, readings are taken after settling, both rising and falling", "standard g is assumed, height differences are ignored, readings are taken while pumping, or only one direction is checked"] },
+  traceability: { t: "Is the lab DMM still fit to verify a 5 V reference?", ctx: "DMM on its 6 V range: ±(0.5 % + 2 digits), resolution 0.001 V. Working-standard calibrator: uncertainty ±0.005 V, traceable to NPL through a NABL laboratory.",
+    st: ["DMM tolerance at 5.000 V: ±(0.025 + 0.002) = ±0.027 V", "Test uncertainty ratio TUR = 0.027 / 0.005 = 5.4 ≥ 4 → the calibrator is good enough", "Calibration result: DMM reads 5.012 V for 5.000 V → error +0.012 V, inside ±0.027 V → pass", "Calibrating it against another identical DMM gives TUR = 1 : 1 → no valid decision possible"],
+    dy: ["Warm-up drift: the DMM offset settles with τ ≈ 8 min, starting 10 mV high", "Read 2 min after switch-on: remaining drift 10·e<sup>−2/8</sup> = 7.8 mV; after 40 min (5τ): 0.07 mV", "Long-term drift: about 0.002 V per 6 months → 0.016 V after 1 year, 0.024 V after 3 years (close to the 0.027 V limit)", "This drift rate is what fixes the calibration interval (here 1 year)"],
+    ok: ["DMM warmed up for 40 min, compared with the traceable calibrator (TUR 5.4), certificate in date, result and uncertainty recorded.", "Error +0.012 V within ±0.027 V → <b>DMM traceable and fit for use</b>"],
+    bad: ["Checked 2 min after switch-on against another uncalibrated DMM whose certificate expired last year.", "TUR 1 : 1, 7.8 mV warm-up drift and a broken chain → <b>result cannot be trusted, even if it looks right</b>"],
+    rule: ["every link has a valid certificate, the standard is at least 4× better (TUR ≥ 4), and the instrument is warmed up", "the reference is not more accurate, a certificate has expired, or readings are taken before warm-up"] },
+  loto: { t: "Servicing a motor fed from a variable-frequency drive (VFD)", ctx: "415 V supply. The VFD DC bus is charged to 560 V on capacitors of 2200 µF with a 47 kΩ bleeder resistor. Safe limit for touching: below 50 V.",
+    st: ["Voltage tester: accuracy ±(2 % + 3 digits), resolution 1 V; proved on a known 230 V socket: reads 229 V → tester works", "Absence of voltage is confirmed only when every phase-to-phase, phase-to-earth and DC-bus test reads 0 V", "Test sequence live–dead–live: prove the tester, test the circuit, prove the tester again", "One person, one lock, one key: two workers → two padlocks on the hasp"],
+    dy: ["Stored energy decays exponentially: τ = R·C = 47 kΩ × 2200 µF = 103 s", "V(t) = 560·e<sup>−t/τ</sup>: after 1 min = 313 V (lethal); after 5 min = 31 V", "Time to fall below 50 V: t = τ·ln(560/50) = 250 s ≈ 4.2 min → wait at least 5 min (as the VFD label says), then test", "After 10 min: 1.7 V"],
+    ok: ["Isolator OFF, two padlocks and tags, waited 5 min, tester proved, DC bus and all phases tested at 0 V, tester proved again.", "DC bus 31 V falling, then 0 V → <b>safe to work</b>"],
+    bad: ["Only the AC phases tested, 1 min after switching off, with a tester that was not proved.", "DC bus still at <b>313 V</b> → <b>electric shock hazard</b>, although the AC side reads 0 V"],
+    rule: ["every energy source is isolated and locked, stored energy has decayed (t ≥ τ·ln(V₀/50 V)), and absence of voltage is proved with a tested tester", "only the AC side is checked, the capacitor discharge time is ignored, or the tester is not proved before and after"] },
+  pmmc: { t: "Measuring 5 V across a 100 kΩ resistor with a PMMC voltmeter", ctx: "Divider: two 100 kΩ resistors across 10 V, so the true voltage is 5.00 V. PMMC movement: 100 µA full scale, coil resistance 1 kΩ, converted to a 0–10 V voltmeter.",
+    st: ["Multiplier: R<sub>s</sub> = V/I<sub>m</sub> − R<sub>m</sub> = 10/100 µA − 1 kΩ = 99 kΩ", "Sensitivity = 1/I<sub>m</sub> = 10 kΩ/V → meter resistance on the 10 V range = 100 kΩ", "Loading: 100 kΩ ∥ 100 kΩ = 50 kΩ → reading = 10 × 50/150 = 3.33 V (error −33 %)", "With a 10 MΩ DMM: 100 kΩ ∥ 10 MΩ = 99.0 kΩ → 4.975 V (error −0.5 %)"],
+    dy: ["The moving system is second order (inertia, spring, eddy-current damping)", "Correct damping ζ ≈ 0.7 with ω<sub>n</sub> = 10 rad/s: overshoot 4.6 %, settling ≈ 4/(ζω<sub>n</sub>) = 0.57 s", "Under-damped (ζ = 0.2): overshoot 53 % → an 80 % reading swings past full scale and hits the stop", "On 50 Hz AC the torque reverses too fast for the moving system: it reads the average, zero"],
+    ok: ["A high-resistance meter (DMM, 10 MΩ) or a PMMC whose Ω/V × range ≫ 100 kΩ, read after the pointer settles, in the upper part of the scale.", "4.975 V ≈ 5.00 V → <b>correct within 0.5 %</b>"],
+    bad: ["The 10 kΩ/V PMMC on its 10 V range connected across the high-resistance divider; or used on AC.", "<b>3.33 V instead of 5.00 V</b> (loading); on AC it reads <b>0 V</b>"],
+    rule: ["the meter resistance is at least 100× the circuit resistance, the pointer has settled, and the quantity is DC", "the meter loads a high-resistance circuit, the pointer is still swinging, or AC is applied without a rectifier"] },
+  dmm: { t: "Mains and inverter-output voltage with a 3¾-digit DMM", ctx: "Spec on the 400.0 V AC range: ±(0.5 % + 3 digits). AC bandwidth of a basic meter: about 1 kHz. Two meters available: average-responding and True-RMS.",
+    st: ["At 230.0 V: uncertainty ±(1.15 + 0.3) = ±1.45 V", "Resolution on the 400.0 V range = 0.1 V (4000 counts)", "Triangle wave, 10 V peak: true RMS = 10/√3 = 5.77 V; average-responding meter shows 1.111 × 5 = 5.55 V (−3.8 %)", "Square wave, 10 V peak: true RMS 10.0 V; average-responding meter shows 11.11 V (+11 %)"],
+    dy: ["The AC converter acts as a low-pass filter: f<sub>c</sub> ≈ 1 kHz", "Signal at 10 kHz: amplitude ratio 1/√(1 + 10²) = 0.10 → reads about 10 % of the true value", "Dual-slope integration over 100 ms (a multiple of 20 ms) rejects 50 Hz noise; about 3 readings per second", "Auto-ranging adds 1–2 s before the reading is final"],
+    ok: ["True-RMS meter, correct CAT III rating, red lead in VΩ, black in COM, range 400 V, reading noted after it settles.", "Mains: 230.0 ± 1.5 V; inverter square wave: true RMS shown → <b>correct</b>"],
+    bad: ["Average-responding meter on a square-wave inverter; same meter used on a 10 kHz switching waveform.", "<b>+11 %</b> on the square wave and <b>about 90 % low</b> at 10 kHz → wrong conclusions about the inverter"],
+    rule: ["the waveform is sinusoidal or the meter is True-RMS, the frequency is within its bandwidth, and the range and CAT rating suit the circuit", "an average-responding meter is used on non-sinusoidal waveforms, the frequency exceeds its bandwidth, or the reading has not settled"] },
+  dso: { t: "Measuring a 1 kHz signal and a fast clock edge", ctx: "The screen shows 4 divisions peak-to-peak at 2 V/div, one cycle in 5 divisions at 200 µs/div. Probe switch at ×10.",
+    st: ["Vpp = 4 div × 2 V/div = 8 V (channel set to ×10 to match the probe); T = 5 × 200 µs = 1 ms, f = 1 kHz", "Vertical resolution, 8-bit ADC over 8 divisions at 2 V/div: 16 V / 256 = 62.5 mV per level", "Vertical accuracy ±3 % of full scale = ±0.48 V on 16 V full scale → read with the waveform filling most of the screen", "Probe at ×10 but channel at 1×: screen shows 0.8 V instead of 8 V (10× low)"],
+    dy: ["Rise time of the scope: t<sub>r</sub> = 0.35/BW: 50 MHz → 7 ns; 200 MHz → 1.75 ns", "Displayed rise time = √(t<sub>signal</sub>² + t<sub>scope</sub>²): 10 ns edge on 50 MHz → 12.2 ns (+22 %); on 200 MHz → 10.15 ns (+1.5 %)", "Rule: scope rise time ≤ 1/3 to 1/5 of the signal rise time", "Sampling: a 1.1 MHz sine sampled at 1 MS/s appears as a 100 kHz alias → sample at least 2.5–5× the highest frequency"],
+    ok: ["Probe compensated on the 1 kHz reference, probe and channel both at ×10, ground clip on earth, 200 MHz scope for the 10 ns edge.", "8 Vpp, 1 kHz, edge 10.15 ns → <b>correct</b>"],
+    bad: ["Probe ×10, channel 1×, uncompensated probe, 50 MHz scope for the clock edge, low sample rate.", "<b>0.8 Vpp</b>, rounded edges, <b>12.2 ns</b> rise time and a false alias frequency → wrong"],
+    rule: ["the probe ratio matches the channel, the probe is compensated, the scope bandwidth and sample rate are well above the signal", "the probe factor is mismatched, the probe is uncompensated, or the signal is near the scope bandwidth or Nyquist limit"] },
+  clamp: { t: "Load current of a DC motor and a small AC current", ctx: "Hall-effect clamp, 400.0 A range: ±(2 % + 5 digits), resolution 0.1 A. Motor current 12.6 A DC.",
+    st: ["At 12.6 A: ±(0.25 + 0.5) = ±0.75 A (±6 %)", "DC ZERO pressed with the jaw empty: removes the offset of the Hall element (e.g. 0.4 A)", "Small current 0.5 A on the 400 A range: ±(0.01 + 0.5) = ±0.51 A → meaningless", "Loop the conductor 10 times through the jaw: reads 5.0 A ± (0.1 + 0.5) A → 0.50 A ± 0.06 A"],
+    dy: ["A current-transformer clamp works only on AC (no output for DC)", "Typical AC bandwidth 40–400 Hz: the 7th harmonic (350 Hz) is measured, the 11th (550 Hz) is not → THD reads low", "Inrush capture needs a fast peak-hold (about 1 ms); the normal display averages over about 300 ms", "DC zero drifts with temperature: re-zero before each DC reading"],
+    ok: ["Hall clamp, DC ZERO with empty jaw, only the + conductor in the jaw, jaw fully closed, conductor centred.", "12.6 ± 0.75 A DC → <b>correct</b>"],
+    bad: ["Clamp around the whole two-core cable; a CT-type clamp on DC; 0.5 A read on the 400 A range.", "Go and return currents cancel → <b>≈ 0 A</b>; CT clamp on DC → <b>0 A</b>; 0.5 A reading <b>±100 %</b> uncertain"],
+    rule: ["one conductor is clamped, DC is measured with a zeroed Hall clamp, the current is a reasonable part of the range, and harmonics are within its bandwidth", "the whole cable is clamped, a CT clamp is used on DC, a tiny current is read on a large range, or the jaw is not fully closed"] },
+  lvdt: { t: "Measuring shaft displacement and vibration with an LVDT", ctx: "Primary 5 V, 5 kHz; sensitivity 0.4 V/mm; linear range ±10 mm; linearity ±0.25 % of full scale; phase-sensitive demodulator with a low-pass filter.",
+    st: ["Output 3.00 V in phase with the primary → x = 3.00/0.4 = +7.5 mm", "Linearity error ±0.25 % of 10 mm = ±0.025 mm", "Without phase-sensitive detection, +7.5 mm and −7.5 mm both give 3.00 V → direction lost", "Beyond ±10 mm the output bends (non-linear) → readings there are wrong"],
+    dy: ["Carrier rule: excitation frequency ≥ 10 × the highest displacement frequency → 5 kHz carrier allows up to 500 Hz motion", "Demodulator filter, first order, f<sub>c</sub> = 200 Hz (τ = 0.8 ms): at 100 Hz vibration the amplitude ratio is 1/√(1 + 0.5²) = 0.89 → −11 % dynamic error", "Phase lag at 100 Hz = arctan(0.5) = 27°", "A vibration at 800 Hz cannot be measured properly with a 5 kHz carrier"],
+    ok: ["Phase-sensitive demodulator, core within ±10 mm, static or slow motion (well below f<sub>c</sub>).", "+7.5 ± 0.025 mm with correct sign → <b>correct</b>"],
+    bad: ["DMM on DC range across the secondaries, or a 100 Hz vibration read through the 200 Hz filter without correction.", "DMM DC: <b>≈ 0 V</b> (AC output); vibration amplitude <b>11 % low</b> with 27° lag"],
+    rule: ["a phase-sensitive demodulator is used, the core stays within the linear range, and the motion frequency is far below the filter cut-off and carrier/10", "the output is read with a DC meter, the core leaves the linear range, or fast motion is measured near the filter cut-off"] },
+  loadcell: { t: "Weighing a 5 kg sample on the cantilever load cell", ctx: "Aluminium beam E = 70 GPa, b = 25 mm, t = 8 mm, L = 130 mm; full bridge, GF = 2, excitation 10 V.",
+    st: ["F = 5 × 9.81 = 49.05 N → ε = 6FL/(Ebt²) = 342 µε", "V<sub>o</sub> = V<sub>ex</sub>·GF·ε = 10 × 2 × 342×10⁻⁶ = 6.83 mV → sensitivity 1.37 mV/kg", "Excitation sags to 9.5 V in long leads (no sense lines): V<sub>o</sub> = 6.49 mV → reads 4.75 kg (−5 %)", "Six-wire sensing or a ratiometric ADC removes this error"],
+    dy: ["Tip stiffness k = 3EI/L³ = 1.02×10⁵ N/m; with 5 kg: ω<sub>n</sub> = √(k/m) = 143 rad/s, f<sub>n</sub> = 22.7 Hz", "Light damping ζ ≈ 0.02 → settling ≈ 4/(ζω<sub>n</sub>) = 1.4 s", "Load dropped suddenly: first peak overshoot M<sub>p</sub> = 94 % → the beam briefly sees almost twice the static strain", "Read after about 1.5 s or use a digital filter; never drop loads near the rated capacity"],
+    ok: ["Load placed gently on the centre line, six-wire connection, reading taken after 1.5 s.", "6.83 mV → 5.00 kg → <b>correct</b>"],
+    bad: ["Load dropped onto the pan and read at once; 4-wire long cable with sagging excitation.", "First reading up to <b>9.7 kg</b>, settled reading <b>4.75 kg</b> → both wrong"],
+    rule: ["the excitation at the bridge is known (sense lines or ratiometric), the load is axial and within capacity, and the reading is taken after the oscillation dies out", "the excitation drops in the leads, the load is off-axis or dropped, or the reading is taken during oscillation"] },
+  bourdon: { t: "Choosing and reading a pressure gauge on a water line", ctx: "Line pressure about 1.5 bar. Two gauges available: 0–10 bar Class 1.0 (this model) and 0–2.5 bar Class 1.0. Gauge mounted 3 m below the tapping point.",
+    st: ["0–10 bar Class 1.0: error ±0.10 bar = ±6.7 % of 1.5 bar", "0–2.5 bar Class 1.0: error ±0.025 bar = ±1.7 % of 1.5 bar (working point at 60 % of span, inside the 25–75 % rule)", "Sensitivity of the 0–10 bar gauge: 27° per bar; of the 0–2.5 bar gauge: 108° per bar → much finer reading", "Hydrostatic head: 1000 × 9.81 × 3 = 0.294 bar → the gauge reads 0.29 bar high unless corrected"],
+    dy: ["A reciprocating pump makes ±1 bar pulsations at 5 Hz → the pointer flutters and the movement wears out", "Snubber (first order, τ = 0.5 s): amplitude ratio 1/√(1 + (2π·5·0.5)²) = 0.064 → flutter reduced to ±0.06 bar", "Price: a real pressure step now needs 3τ = 1.5 s to reach 95 %", "Pressure above full scale causes permanent set of the tube → recalibrate"],
+    ok: ["0–2.5 bar gauge, snubber fitted, reading corrected for the 3 m head, read after the pointer settles.", "Reading 1.79 − 0.29 = 1.50 ± 0.025 bar → <b>correct</b>"],
+    bad: ["0–10 bar gauge without snubber, head ignored, reading taken while the pointer swings.", "1.5 ± 0.1 bar <b>plus 0.29 bar head error</b> and ±1 bar flutter → <b>wrong</b>"],
+    rule: ["the working pressure sits at 25–75 % of the span, pulsations are damped, and head differences are corrected", "the range is far too large, pulsations are undamped, the gauge is over-ranged, or the head is ignored"] },
+  emflow: { t: "Flow of treated water in an 80 mm line", ctx: "B = 10 mT, D = 80 mm, mean velocity 2 m/s, meter accuracy ±0.5 % of reading, converter damping (time constant) 1 s.",
+    st: ["E = B·D·v = 0.01 × 0.08 × 2 = 1.6 mV", "Q = (πD²/4)·v = 0.010 m³/s = 36.2 m³/h; output linear in v (no square-root law)", "Accuracy ±0.5 % → 36.2 ± 0.18 m³/h", "Needs conductivity ≥ about 5 µS/cm: water yes, oil no"],
+    dy: ["Converter damping τ = 1 s (first order)", "Step from 2 to 3 m/s: after 1 s the display shows 2 + 1 × (1 − e<sup>−1</sup>) = 2.63 m/s", "Within 1 % after 4.6 s", "Pulsed-DC excitation (a few Hz) means a new value only every few hundred milliseconds"],
+    ok: ["Pipe running full, 5D straight pipe upstream, electrodes horizontal, conducting liquid, reading after settling.", "1.6 mV → 36.2 ± 0.18 m³/h → <b>correct</b>"],
+    bad: ["Meter at a high point where the pipe runs part full with air pockets; or used on lubricating oil.", "Part-full pipe reads <b>high</b> (full area assumed), bubbles make it noisy; on oil <b>no reading</b>"],
+    rule: ["the pipe is full, the liquid conducts, enough straight length is provided, and the reading has settled", "the pipe is part full or has air, the liquid does not conduct, or the reading is noted during a transient"] },
+  orifice: { t: "Cooling-water flow with an orifice plate", ctx: "Pipe D = 100 mm, orifice d = 50 mm (β = 0.5), Cd = 0.61, water ρ = 1000 kg/m³. Mercury-under-water manometer reads h = 162 mm.",
+    st: ["ΔP = (ρ<sub>Hg</sub> − ρ<sub>w</sub>)·g·h = (13600 − 1000) × 9.81 × 0.162 = 20.0 kPa", "Q = Cd·A₂·√(2ΔP/ρ)/√(1 − β⁴) = 0.61 × 1.963×10⁻³ × 6.32 / 0.968 = 7.82×10⁻³ m³/s = 28.2 m³/h", "Square-root law: at 50 % flow ΔP is only 25 %; at 25 % flow only 6.25 % → poor resolution at low flow (turndown about 4 : 1)", "Permanent pressure loss ≈ (1 − β<sup>1.9</sup>)·ΔP = 14.6 kPa"],
+    dy: ["Pulsating flow ±20 %: averaging ΔP and then taking √ over-reads by √(1 + 0.02) − 1 = +1 %", "DP transmitter damping τ = 0.4 s: reading lags a step by about 2 s to 1 %", "U-tube manometer natural frequency ω<sub>n</sub> = √(2g/L) = 6.3 rad/s (f ≈ 1 Hz for L = 0.5 m) → columns oscillate if the flow fluctuates near 1 Hz", "Air in the impulse lines makes the response slow and the zero wrong → vent them"],
+    ok: ["Plate with sharp edge facing upstream (tab marked IN), ≥ 10D straight pipe upstream, (ρ<sub>Hg</sub> − ρ<sub>w</sub>) used, square root extracted.", "ΔP 20.0 kPa → <b>28.2 m³/h (correct)</b>"],
+    bad: ["Manometer read as if only mercury (ρ<sub>Hg</sub>·g·h = 21.6 kPa); DP signal read linearly as % flow; plate fitted backwards.", "<b>+3.9 %</b> from the density mistake; at true 50 % flow a linear reading shows <b>25 %</b>; reversed plate changes Cd by several %"],
+    rule: ["the plate is oriented and installed per the standard with enough straight pipe, ΔP is computed with the correct densities, and the square root is extracted", "the manometer fluid density is mistaken, the DP is read linearly, the plate is reversed, or the flow is too low for the square-root range"] },
+  venturi: { t: "Same pipe, same ΔP — venturi instead of orifice", ctx: "D = 100 mm, throat d = 50 mm (β = 0.5), Cd = 0.98, ΔP between inlet and throat = 20 kPa, inlet pressure 150 kPa absolute.",
+    st: ["Q = 0.98 × 1.963×10⁻³ × 6.32 / 0.968 = 12.6×10⁻³ m³/s = 45.2 m³/h (1.6× the orifice flow at the same ΔP)", "Using the orifice value Cd = 0.61 by mistake: 28.2 m³/h → <b>−38 %</b>", "Permanent loss only about 10–15 % of ΔP (diffuser recovers pressure) vs about 73 % for the orifice", "Same square-root law → same low-flow resolution limit"],
+    dy: ["Piezometer tubes: liquid columns (L ≈ 0.5 m) have f<sub>n</sub> ≈ 1 Hz → they oscillate with fluctuating flow; read the mean", "Throat pressure = 150 − 20 = 130 kPa abs: safe", "At very high flow (ΔP ≈ 147 kPa) the throat falls to about 3 kPa abs, near the vapour pressure of water at 25 °C (3.2 kPa) → cavitation → reading wrong and the throat erodes", "Response to flow change is fast (no moving parts); lag comes from the transmitter damping"],
+    ok: ["Venturi Cd 0.98 used, throat pressure well above vapour pressure, mean of the oscillating columns read.", "<b>45.2 m³/h (correct)</b>"],
+    bad: ["Orifice Cd reused for the venturi; or flow pushed until the throat cavitates.", "<b>38 % low</b> with the wrong Cd; cavitation gives an <b>unstable, wrong ΔP</b>"],
+    rule: ["the venturi's own Cd is used and the throat stays well above vapour pressure", "an orifice coefficient is used, the throat cavitates, or a single swing of the columns is read"] },
+  wheatstone: { t: "Finding an unknown resistance R by null balance", ctx: "P = Q = 1000 Ω (0.05 %), decade S (0.05 %), E = 5 V, galvanometer resistance 100 Ω, centre zero.",
+    st: ["Balance at S = 1200 Ω → R = S·P/Q = 1200 Ω; accuracy ±(0.05 + 0.05 + 0.05) % = ±0.15 % = ±1.8 Ω (independent of E and the galvanometer)", "Sensitivity near balance: S = 1190 Ω → V<sub>th</sub> = 10.4 mV, I<sub>g</sub> = 8.7 µA; S = 1210 Ω → −8.6 µA → 10 Ω is easy to see", "Deflection (unbalanced) mode: V<sub>o</sub> = E·(ΔR/R)/(4 + 2ΔR/R); at ΔR/R = 10 %: 0.119 V vs linear 0.125 V → 5 % non-linearity", "Quarter bridge, 1 Ω change in 1 kΩ: V<sub>o</sub> ≈ E·ΔR/4R = 1.25 mV"],
+    dy: ["Galvanometer: ω<sub>n</sub> ≈ 5 rad/s, ζ ≈ 0.3 → overshoot 37 %, settling ≈ 4/(ζω<sub>n</sub>) = 2.7 s", "Adjust S, wait for the needle to settle, then adjust again (as in the animation)", "Self-heating: at E = 5 V each arm dissipates about 6 mW; with E = 20 V it is 16× more → R drifts during the measurement", "For changing strain, the bridge is read by an amplifier whose bandwidth must exceed the strain frequency"],
+    ok: ["Balance approached slowly, needle allowed to settle, leads to R kept short (or 3-wire connection), moderate E.", "S = 1200 Ω → <b>R = 1200 ± 1.8 Ω</b>"],
+    bad: ["R connected through two 0.5 Ω leads (2-wire), balance read while the needle still swings, E raised to 20 V.", "Lead resistance adds <b>1 Ω</b>, swing gives a wrong S, self-heating shifts R → <b>wrong value</b>"],
+    rule: ["the galvanometer settles at true zero, lead resistance is compensated, and the excitation is low enough to avoid self-heating", "the null is read during the swing, lead resistance is included in R, or the excitation heats the resistors"] },
+  flashadc: { t: "Digitising a fast signal with a flash ADC", ctx: "3-bit model: Vref = 8 V, 7 comparators, 1 LSB = 1 V. Real devices: 8-bit flash at 100 MS/s (255 comparators).",
+    st: ["Vin = 5.3 V → comparators with thresholds 0.5…4.5 V switch on (5 of 7) → code 101 = 5 → 5 V, quantisation error −0.3 V (within ±½ LSB)", "Resolution = Vref/2ⁿ: 3-bit → 1 V; 8-bit with 8 V → 31 mV", "Comparators needed = 2ⁿ − 1: 8-bit → 255, 10-bit → 1023 (power and area grow fast)", "Resistor mismatch: one ladder resistor 20 % high makes that step 1.2 LSB (DNL = +0.2 LSB)"],
+    dy: ["Conversion in one clock: comparator delay about 2 ns → 100 MS/s possible", "Nyquist: input must be below f<sub>s</sub>/2 = 50 MHz; a 60 MHz tone aliases to |60 − 100| = 40 MHz", "Aperture uncertainty 10 ps on a 10 MHz, 4 V-peak sine: error = 2πfA·t<sub>a</sub> = 2.5 mV (≪ 31 mV LSB → fine)", "Anti-aliasing filter before the ADC is mandatory"],
+    ok: ["Input kept between 0 and Vref, anti-aliasing filter, signal below f<sub>s</sub>/2.", "5.3 V → code 101 → <b>5 V ± ½ LSB (correct)</b>"],
+    bad: ["9.2 V applied (above Vref) or a 60 MHz component sampled at 100 MS/s.", "All comparators on → <b>111 = 7 V (clipped)</b>; 60 MHz shows as a <b>false 40 MHz</b> signal"],
+    rule: ["the input stays inside 0…Vref and below half the sampling rate", "the input exceeds Vref, the signal is above Nyquist, or the ladder resistors are mismatched"] },
+  saradc: { t: "Reading a 3.3 V sensor with a SAR ADC", ctx: "Model: 4-bit, Vref = 5 V, LSB = 0.3125 V. Real microcontroller ADC: 8-bit (LSB 19.5 mV), 1 MHz clock.",
+    st: ["4-bit trial sequence: 1000 keep, 1100 clear, 1010 keep, 1011 clear → 1010 = 10 → 3.125 V (error −0.175 V, within 1 LSB)", "8-bit: code = ⌊3.3/5 × 256⌋ = 168 (10101000) → 168 × 5/256 = 3.281 V (error −19 mV, 1 LSB)", "Resolution 19.5 mV; quantisation error up to 1 LSB (truncating) or ±½ LSB (with offset)", "Accuracy also depends on the Vref tolerance: Vref 2 % low → every reading 2 % high"],
+    dy: ["Conversion time = n clock cycles: 8 bits at 1 MHz = 8 µs (plus sampling time)", "Without sample-and-hold, a 1 kHz, 2.5 V-peak sine changes by up to 2πfA·t = 0.126 V ≈ 6.4 LSB during conversion → wrong bits", "With S/H the input is frozen for the 8 µs → correct code", "Maximum sampling rate here about 100 kS/s → signals must stay below 50 kHz"],
+    ok: ["S/H enabled, Vref accurate, input filtered, signal below Nyquist.", "Code 168 → <b>3.281 V (correct to 1 LSB)</b>"],
+    bad: ["S/H bypassed on a changing signal, or Vref taken from a noisy 5 V supply.", "Errors up to <b>6 LSB</b> from input change; supply noise shifts every reading"],
+    rule: ["the input is held constant during the n steps and Vref is stable and accurate", "the input changes during conversion, Vref is noisy or wrong, or the signal is above Nyquist"] },
+  dualslopeadc: { t: "Why a DMM uses a dual-slope ADC", ctx: "N1 = 2000 counts, clock 100 kHz → T1 = 20 ms (one 50 Hz cycle). Vref = 1.000 V. Input 0.750 V with 10 mV-peak 50 Hz hum.",
+    st: ["N2 = N1·Vin/Vref = 2000 × 0.750 = 1500 counts → display 0.750 V", "Resolution = Vref/N1 = 0.5 mV (1 count)", "R, C and clock drift cancel: Vin = Vref·N2/N1 depends only on Vref and counting", "Accuracy is set by Vref: a 0.1 % reference gives ±0.75 mV at 0.750 V"],
+    dy: ["T2 = 1500 counts / 100 kHz = 15 ms → conversion time T1 + T2 ≤ 40 ms (slow: a few readings per second)", "T1 = 20 ms integrates exactly one hum cycle → 50 Hz error = 0", "If T1 were 15 ms: hum error up to 3.0 mV ≈ 6 counts, depending on phase", "A changing input is averaged over T1 → good for noisy DC, not for fast signals"],
+    ok: ["T1 = 20 ms (multiple of the mains period), stable Vref, DC or slowly varying input.", "1500 counts → <b>0.750 V, hum rejected (correct)</b>"],
+    bad: ["T1 = 15 ms (not a multiple of 20 ms), or a fast-changing signal expected to be followed.", "Reading jumps by up to <b>±6 counts</b>; fast changes are <b>averaged away</b>"],
+    rule: ["T1 is a whole number of mains periods, Vref is stable, and the input is DC or slow", "T1 is not a multiple of the mains period, Vref drifts, or a fast signal is measured"] }
+};
+function caseCard(id) {
+  const c = CASES[id]; if (!c) return "";
+  const li = a => a.map(x => `<li>${x}</li>`).join("");
+  return `<div class="card casecard" style="margin-top:14px"><div class="kicker">Case study · correct vs wrong measurement</div><h3 style="margin:4px 0 6px">${c.t}</h3><p class="small">${c.ctx}</p>
+    <div class="tabs small" role="tablist"><button class="on" data-ct="ok">✓ Correct measurement</button><button data-ct="bad">✗ Wrong measurement</button><button data-ct="st">Static characteristics</button><button data-ct="dy">Dynamic characteristics</button></div>
+    <div class="ctpane" data-cp="ok"><div class="casebox ok"><b>How it is done</b><p class="small">${c.ok[0]}</p><b>Result</b><p class="small">${c.ok[1]}</p></div></div>
+    <div class="ctpane" data-cp="bad" hidden><div class="casebox bad"><b>What goes wrong</b><p class="small">${c.bad[0]}</p><b>Result</b><p class="small">${c.bad[1]}</p></div></div>
+    <div class="ctpane" data-cp="st" hidden><ul class="small">${li(c.st)}</ul></div>
+    <div class="ctpane" data-cp="dy" hidden><ul class="small">${li(c.dy)}</ul></div>
+    <div class="grid g2" style="margin-top:10px"><div class="casebox ok small"><b>The measurement is correct when</b> ${c.rule[0]}.</div><div class="casebox bad small"><b>It is incorrect when</b> ${c.rule[1]}.</div></div></div>`;
+}
 let arState = { quiz: null, timer: null };
 const CARTOON_BTN = `<div class="row" style="margin-top:8px"><button class="btn" id="arCartoon">▶ Play cartoon: apply the load</button></div>`;
 const U3CTL = {
@@ -1939,6 +2214,7 @@ VIEWS.ar = (id) => {
       ${extra}
       <details class="card"><summary><b>All parts</b></summary><ol class="small">${m.parts.map(p => `<li><a href="javascript:void 0" data-go="${p[0]}">${p[1]}</a></li>`).join("")}</ol></details>
     </div></div>
+    ${caseCard(m.id)}
     <p class="small muted" style="margin-top:12px">AR works in Chrome on ARCore-supported Android phones and in Safari on iPhone/iPad. If the button does not appear, the device does not support AR; the 3D view still works. Models are simplified teaching models, not to scale.</p>`;
   const mv = $("#mv");
   const show = (pid) => { const p = m.parts.find(x => x[0] === pid); if (!p) return; const i = m.parts.indexOf(p) + 1;
@@ -1948,6 +2224,8 @@ VIEWS.ar = (id) => {
   mv.addEventListener("click", e => { const b = e.target.closest(".hs"); if (b) show(b.dataset.part); });
   $("#arBody").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) { const p = m.parts.find(x => x[0] === a.dataset.go); mv.cameraTarget = p[2]; show(p[0]); } });
   $("#arLbl").onchange = e => mv.classList.toggle("nolbl", !e.target.checked);
+  $$(".casecard [data-ct]").forEach(b => b.onclick = () => { const cc = b.closest(".casecard"); $$("[data-ct]", cc).forEach(x => x.classList.toggle("on", x === b)); $$("[data-cp]", cc).forEach(p => p.hidden = p.dataset.cp !== b.dataset.ct);
+    const k = "ar-" + m.id + "-case"; if (!S.done[k]) { S.done[k] = today(); logEvent({ m: "open", i: k, u: m.u, xp: 0 }); save(); } });
   // spot-the-part challenge
   function quizNext() { const q = arState.quiz; if (q.i >= q.list.length) return quizEnd();
     $("#arQuiz").innerHTML = `<div class="kicker">Prompt ${q.i + 1} of ${q.list.length} · score ${q.ok}</div><b>${q.list[q.i][4]}</b><p class="small muted">Tap a numbered point on the model.</p>`; }
@@ -1969,7 +2247,7 @@ VIEWS.ar = (id) => {
     const setI = (I) => { $("#arIv").textContent = I.toFixed(0) + " µA"; const Td = 0.2 * 100 * 1e-4 * I * 1e-6, th = Td / 2e-9;
       $("#arCalc").innerHTML = `B = 0.2 T, N = 100, A = 1 cm², K = 2×10⁻⁹ N·m/° <br>T<sub>d</sub> = B·N·A·I = ${sci(Td)} N·m → θ = T<sub>d</sub>/K = <b>${th.toFixed(0)}°</b> (${(th).toFixed(0)} divisions)`;
       if (!exploded) pose("Deflect", I / 100); };
-    mv.addEventListener("load", () => { setI(+$("#arI").value); setTimeout(() => { if (!exploded && !arState.timer) setI(+$("#arI").value); }, 400); }, { once: true });
+    mv.addEventListener("load", () => { setI(+$("#arI").value); setTimeout(() => { if (!exploded && !arState.timer && $("#arI")) setI(+$("#arI").value); }, 400); }, { once: true });
     $("#arI").oninput = e => { clearInterval(arState.timer); $("#arAC").textContent = "Apply 50 Hz AC"; setI(+e.target.value); };
     $("#arAC").onclick = () => { if (exploded) $("#arExp").click(); if (arState.timer) { clearInterval(arState.timer); arState.timer = null; $("#arAC").textContent = "Apply 50 Hz AC"; setI(+$("#arI").value); return; }
       $("#arAC").textContent = "Remove AC"; let k = 0; $("#arCalc").innerHTML = "<b>50 Hz AC applied.</b> The torque reverses 100 times a second; the heavy moving system cannot follow, so it responds to the average torque, which is zero. The pointer only trembles near zero: a PMMC cannot measure AC without a rectifier.";
