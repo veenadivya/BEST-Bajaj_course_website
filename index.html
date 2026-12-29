@@ -209,6 +209,7 @@ abbr{text-decoration:none;cursor:help}
 .arside input[type=range]{padding:0;border:0}
 .hs{width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:#B3261E;color:#fff;font:700 12px/20px Arial,sans-serif;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.45);--min-hotspot-opacity:0.35}
 .hs.on{background:#1B5E20;transform:scale(1.25)}
+.arctl .btn.ghost.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .hs:focus-visible{outline:3px solid #ffd54f}
 model-viewer.nolbl .hs{display:none}
 .arbtn{position:absolute;bottom:14px;left:50%;transform:translateX(-50%)}
@@ -653,6 +654,14 @@ const CARDS = [
    [title, url, source, kind]  kind: video | animation | interactive | article */
 const YT = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const VIDEOS = [
+ { u: 1, t: "★ From your teacher · FEMS in 60 Seconds", items: [
+   ["Is the gauge lying? Dynamic characteristics (overshoot, settling time, dynamic error, damping)", "https://www.youtube.com/shorts/KOV-6CNC5ZE", "Dr. Veena Divya Krishnappa · FEMS channel (YouTube)", "short"],
+   ["All course videos on the channel", "https://www.youtube.com/@dr.veenadivyakrishnappa9100", "Dr. Veena Divya Krishnappa · FEMS channel (YouTube)", "video"]] },
+ { u: 2, t: "★ From your teacher · FEMS in 60 Seconds", items: [
+   ["The loading trap: why 5 V reads 1.43 V (loading effect and meter resistance)", "https://www.youtube.com/shorts/JYwFhyXp3S8", "Dr. Veena Divya Krishnappa · FEMS channel (YouTube)", "short"]] },
+ { u: 3, t: "★ From your teacher · FEMS lab and concept videos", items: [
+   ["LVDT lab: 230 V to 12 V connections and working", "https://www.youtube.com/watch?v=v-JqmvTs8Kg", "Dr. Veena Divya Krishnappa · FEMS channel (YouTube)", "video"],
+   ["Measuring 300 A safely: isolated current sensing (CT, Hall sensor, shunt)", "https://www.youtube.com/shorts/92aZu_CXhOY", "Dr. Veena Divya Krishnappa · FEMS channel (YouTube)", "short"]] },
  { u: 1, t: "Accuracy, precision, resolution and sensitivity", items: [
    ["What's the difference between accuracy and precision?", "https://www.ted.com/talks/matt_anticole_what_s_the_difference_between_accuracy_and_precision", "TED-Ed", "video"],
    ["Accuracy, precision and resolution explained", "https://control.com/technical-articles/what-is-the-difference-between-accuracy-precision-and-resolution/", "Control.com", "article"],
@@ -1639,8 +1648,78 @@ const LABS = [
 } }
 ];
 
-/* ===================== AR / 3D LAB (Unit II) ===================== */
+/* ===================== AR / 3D LAB (Units I, II and III) ===================== */
 const AR_MODELS = [
+{ id: "vernier", u: 1, icon: "📏", name: "Vernier caliper", sub: "Main scale, vernier scale, outside and inside jaws, depth rod: read the caliper to 0.02 mm and correct for zero error.",
+  orbit: "0deg 80deg auto", parts: [
+  ["main", "Main scale", "0.10m 0.013m 0.0016m", "The fixed scale on the beam, graduated in millimetres (1 MSD = 1 mm) and numbered every 10 mm. The main-scale reading (MSR) is the last millimetre mark to the left of the vernier zero.", "Tap the millimetre scale on the beam."],
+  ["vzero", "Vernier scale (zero line)", "0.031m 0.002m 0.0034m", "50 vernier divisions span 49 mm, so 1 VSD = 0.98 mm and the least count = 1 MSD − 1 VSD = 1 − 0.98 = 0.02 mm. Here the vernier zero lies between 23 mm and 24 mm, so MSR = 23 mm.", "Tap the sliding scale whose zero gives the main-scale reading."],
+  ["coin", "Coinciding division", "0.044m 0.0045m 0.0034m", "Find the one vernier line that lines up exactly with a main-scale line. Here it is the 17th vernier division (it meets the 40 mm mark), so VSC = 17 and the fraction is 17 × 0.02 = 0.34 mm.", "Tap the vernier line that lines up with a main-scale line."],
+  ["outer", "Outside (external) jaws", "0.0293m -0.04m 0.0016m", "Measure outside dimensions such as the diameter of a rod or the thickness of a plate. Close them gently on the job: forcing them springs the jaws and gives a low reading.", "Tap the jaws used for an outside diameter."],
+  ["inner", "Inside (internal) jaws", "0.0263m 0.031m 0.0013m", "The small upper jaws measure inside dimensions such as the bore of a pipe or the width of a slot.", "Tap the jaws used for the bore of a pipe."],
+  ["depth", "Depth rod", "0.1887m 0.008m 0.0008m", "Slides out of the end of the beam together with the vernier. Rest the beam end on the top face and push the rod to the bottom to measure the depth of a hole or a step.", "Tap the part used to measure the depth of a hole."],
+  ["lock", "Lock screw", "0.0553m 0.0285m 0.0032m", "Locks the slider so that the reading does not change when the caliper is taken off the job.", "Tap the screw that holds the reading."],
+  ["roller", "Thumb roller", "0.0733m -0.0135m 0.0016m", "Gives fine, controlled movement of the slider, so the jaws close on the job with light and even pressure.", "Tap the knurled wheel for fine movement."],
+  ["job", "Job being measured", "0.0117m -0.03m 0.008m", "Reading = MSR + VSC × LC = 23 + 17 × 0.02 = 23.34 mm. If the caliper has a zero error, the true reading = observed reading − zero error (taken with its sign).", "Tap the object whose diameter is being measured."],
+  ["lc", "Least-count marking", "0.0523m -0.0076m 0.0034m", "The least count (0.02 mm) is engraved on the vernier. It is the smallest length the caliper can resolve, that is, its resolution.", "Tap where the least count is marked."]] },
+{ id: "earthtester", u: 1, icon: "⏚", name: "Earth resistance tester", sub: "Three-terminal fall-of-potential test: electrode E, potential spike P at 62 %, current spike C. Move P and watch the reading.",
+  orbit: "15deg 70deg auto", parts: [
+  ["lcd", "Display", "-0.06m 0.044m -0.009m", "Shows the earth resistance R = V/I in ohms. The tester drives an AC current I between E and C and measures the voltage V between E and P.", "Tap where the earth resistance is shown."],
+  ["terms", "Terminals E, P, C", "-0.078m 0.0185m 0m", "E: the electrode under test. P: the potential (voltage-sensing) spike. C: the auxiliary current spike. Four-terminal testers (E, ES, S, H) work on the same principle.", "Tap the three terminals of the tester."],
+  ["test", "TEST button", "-0.024m 0.0275m -0.005m", "Starts the measurement. The test current is AC at a frequency other than 50 Hz (for example 128 Hz), so stray mains currents and polarisation voltages in the soil do not upset the reading.", "Tap the button that starts the AC test current."],
+  ["elec", "Electrode under test (E)", "-0.2m -0.04m 0.005m", "The copper or copper-bonded rod whose resistance to the general mass of earth is measured. Disconnect it from the installation's earthing conductor first, or parallel paths make the reading low.", "Tap the electrode whose resistance is being measured."],
+  ["pspike", "Potential spike (P)", "0.0604m 0.02m 0.004m", "Driven at 62 % of the E–C distance. There the potential contributions of the E and C electrodes cancel, so V/I equals the true electrode resistance (hemispherical electrode, uniform soil).", "Tap the spike placed at 62 % of the distance."],
+  ["cspike", "Current spike (C)", "0.22m 0.02m 0.004m", "Completes the path of the test current. It must be far enough away (often 20–50 m, several times the electrode length) that the resistance areas of E and C do not overlap.", "Tap the spike that returns the test current."],
+  ["leads", "Test leads", "0.12m 0.006m 0.052m", "Colour-coded leads: green to E, yellow to P, red to C. Lay them out apart and in a straight line, and check them for damage before use.", "Tap a test lead."],
+  ["d62", "62 % rule", "-0.07m -0.075m 0.061m", "With D the E–C distance, P goes at 0.62 D. Check by moving P to 0.52 D and 0.72 D: if the three readings agree within about 5 %, the curve is flat there and the value is reliable.", "Tap the marking that shows where P must be placed."],
+  ["soil", "Soil (resistivity ρ)", "0.16m -0.085m 0.061m", "The electrode resistance depends mainly on the soil resistivity ρ (Ω·m), which changes with moisture, salt content and temperature. Readings are highest in the dry season, so tests are repeated then.", "Tap the medium whose resistivity sets the electrode resistance."]] },
+{ id: "megger", u: 1, icon: "🛡️", name: "Insulation resistance tester", sub: "DC test voltage, L, E and G terminals, guard ring on a cable: measure insulation resistance and the polarisation index.",
+  orbit: "15deg 75deg auto", parts: [
+  ["lcd", "Display (MΩ / GΩ)", "-0.105m 0.0795m 0.036m", "Shows the insulation resistance R = V/I, where I is the very small leakage current: 1000 V ÷ 4.10 GΩ ≈ 0.24 µA. Healthy insulation reads hundreds of MΩ to several GΩ.", "Tap where the insulation resistance is shown."],
+  ["sel", "Test-voltage selector", "-0.142m 0.03m 0.044m", "Selects the DC test voltage: 250 V, 500 V, 1 kV, 2.5 kV or 5 kV. It is chosen to suit the rated voltage of the equipment, for example 500 V for 230/415 V wiring and 1 kV or more for motors and HV cables.", "Tap the control that sets the DC test voltage."],
+  ["test", "TEST button", "-0.099m 0.02m 0.039m", "Applies the test voltage while it is held or latched: 1 minute for a spot reading, 10 minutes for a polarisation-index test.", "Tap the button that applies the test voltage."],
+  ["L", "Line terminal (L)", "-0.071m 0.016m 0.046m", "Connected to the conductor. The high DC voltage appears here during the test: never touch the leads or the conductor while testing.", "Tap the terminal connected to the conductor."],
+  ["G", "Guard terminal (G)", "-0.054m 0.016m 0.046m", "Connected to a guard ring on the insulation surface. Surface leakage (dirt, moisture) flows to G and bypasses the meter, so only the leakage through the insulation is measured.", "Tap the terminal that removes surface leakage from the reading."],
+  ["E", "Earth terminal (E)", "-0.038m 0.016m 0.046m", "Connected to the earthed armour or sheath, or to the frame of the equipment. The resistance is measured between L and E.", "Tap the terminal connected to the earthed armour."],
+  ["cond", "Conductor", "0.035m 0.03m 0.004m", "The core of the cable. Before the test: isolate the circuit, prove it dead and disconnect electronic equipment, which the test voltage can damage.", "Tap the conductor."],
+  ["ins", "Insulation under test", "0.085m 0.03m 0.008m", "Its resistance falls with moisture, contamination, ageing and rising temperature. Compare readings corrected to the same temperature and watch the trend over the years, not one value.", "Tap the insulation being tested."],
+  ["guard", "Guard ring", "0.1165m 0.03m 0.0098m", "A few turns of bare wire wrapped on the insulation surface between L and E and connected to G.", "Tap the bare-wire ring wound on the insulation."],
+  ["armour", "Earthed armour and sheath", "0.19m 0.03m 0.011m", "The metal armour is the return electrode for the test and is connected to E. The outer sheath protects it.", "Tap the earthed armour."],
+  ["hv", "High-voltage warning", "-0.051m 0.042m 0.036m", "Lights while the test voltage is present. After the test the cable stays charged like a capacitor: let the tester discharge it (or discharge it to earth) before touching it.", "Tap the high-voltage warning."]] },
+{ id: "deadweight", u: 1, icon: "🏋️", name: "Dead-weight tester", sub: "Calibrated weights on a piston of known area generate a known pressure P = m·g/A: calibrate a pressure gauge against it.",
+  orbit: "20deg 72deg auto", parts: [
+  ["weights", "Calibrated weights", "-0.11m 0.14m 0.046m", "Slotted masses of known value, traceable to national mass standards. The total mass m (weights + carrier + piston) sets the pressure P = m·g/A.", "Tap the masses that set the pressure."],
+  ["carrier", "Weight carrier", "-0.11m 0.118m 0.032m", "The platform that carries the weights; its own mass is part of m. The weights are spun gently during a reading so that friction does not hold the piston.", "Tap the platform that carries the weights."],
+  ["piston", "Piston", "-0.11m 0.098m 0.007m", "A precision-lapped piston of known effective area A (here 1 cm²). It floats when the oil pressure satisfies P·A = m·g.", "Tap the part of known area that the oil pushes up."],
+  ["cyl", "Cylinder", "-0.11m 0.05m 0.022m", "The close-fitting cylinder in which the piston floats. The clearance is only a few micrometres, so leakage is small and the effective area is known accurately.", "Tap the cylinder in which the piston floats."],
+  ["wheel", "Screw-press handwheel", "0.14m 0.035m 0.084m", "Turning the wheel drives a plunger into the oil and raises the pressure until the piston and weights float freely at mid-stroke. Turning it back lowers the pressure.", "Tap the wheel used to raise the pressure."],
+  ["pump", "Screw press", "0.04m 0.035m 0.065m", "The screw-driven plunger that generates the pressure. The pressure is not read from it: the piston and weights define the pressure.", "Tap the screw press that generates the pressure."],
+  ["res", "Oil reservoir", "0m 0.05m -0.028m", "Holds the transmission oil. Its valve is opened to prime the system and closed before the pressure is raised.", "Tap the reservoir of transmission oil."],
+  ["valve", "Isolating valve", "0.06m 0.046m 0.011m", "Isolates the gauge under test, so that gauges can be changed without losing pressure in the system.", "Tap the valve that isolates the gauge."],
+  ["gauge", "Gauge under test", "0.115m 0.17m 0.013m", "Compared with the true pressure P = m·g/A at several points, rising and falling. Error = gauge reading − true pressure; the difference between the rising and falling readings is the hysteresis.", "Tap the instrument being calibrated."],
+  ["oil", "Oil line (manifold)", "-0.06m 0.022m 0.0045m", "By Pascal's law the same pressure acts throughout the connected oil, so the gauge sees exactly the pressure that supports the piston (both at the same height).", "Tap the line that transmits the pressure to the gauge."]] },
+{ id: "traceability", u: 1, icon: "🏛️", name: "Standards and traceability", sub: "International, primary, secondary and working standards: how a reading on the shop floor is traced back to the SI units.",
+  orbit: "0deg 80deg auto", parts: [
+  ["intl", "International standards", "-0.04m 0.153m 0.0275m", "Maintained under the International Bureau of Weights and Measures (BIPM). Since 2019 all seven SI base units are defined from fixed constants of nature, for example the kilogram from the Planck constant.", "Tap the top of the chain."],
+  ["primary", "Primary standards", "-0.064m 0.119m 0.033m", "Held by each country's National Metrology Institute — in India, CSIR-National Physical Laboratory (NPL), New Delhi. They realise the SI units with the lowest uncertainty and are compared internationally, not used for routine work.", "Tap the national standards held by NPL."],
+  ["secondary", "Secondary standards", "-0.095m 0.085m 0.039m", "Calibrated against the primary standards and held by calibration laboratories accredited by NABL to ISO/IEC 17025. They are used to calibrate working standards.", "Tap the standards held by accredited calibration laboratories."],
+  ["working", "Working standards", "-0.127m 0.051m 0.044m", "Used every day in the laboratory and on the shop floor — calibrators, gauge blocks, dead-weight testers, standard resistors — to check the instruments in use.", "Tap the standards used every day to check instruments."],
+  ["inuse", "Instruments in use", "-0.158m 0.017m 0.05m", "The instruments that make the actual measurements. Each is calibrated at set intervals against a working standard and labelled with its calibration status.", "Tap the instruments that make the actual measurements."],
+  ["trace", "Traceability", "-0.2m 0.09m 0.034m", "An unbroken chain of comparisons, each with a stated uncertainty, linking a measurement back to the SI units. Without it, two laboratories cannot be sure that their results agree.", "Tap the arrow for the unbroken chain back to the SI units."],
+  ["cal", "Calibration", "0.2m 0.09m 0.034m", "Comparing an instrument with a standard of higher accuracy, recording its errors and adjusting it if needed. A common rule is a test uncertainty ratio (TUR) of at least 4:1 between the instrument and the standard.", "Tap the arrow for checking each level against the one above."],
+  ["cert", "Calibration certificate", "0.31m 0.035m 0.05m", "The evidence of traceability: the instrument, the reference standard used, the results with their uncertainty, the date and due date, and the accrediting body.", "Tap the document that proves traceability."]] },
+{ id: "loto", u: 1, icon: "🔒", name: "Lockout–Tagout (LOTO) station", sub: "Isolator locked OFF with a multi-lock hasp, padlocks, danger tag and voltage tester: put the LOTO steps in the right order.",
+  orbit: "15deg 78deg auto", parts: [
+  ["iso", "Main isolator (energy-isolating device)", "-0.05m 0.25m 0.061m", "Physically disconnects the machine from its energy source. An emergency-stop button or a control-circuit switch is not an energy-isolating device.", "Tap the device that physically disconnects the supply."],
+  ["handle", "Handle in OFF (0)", "-0.11m 0.19m 0.079m", "The isolator is switched OFF before locking, and the handle can be locked only in the OFF position.", "Tap the handle that is locked in the OFF position."],
+  ["hasp", "Lockout hasp", "-0.14m 0.16m 0.076m", "Lets several workers lock the same isolator. It cannot be opened until every worker has removed his or her own padlock.", "Tap the device that lets several workers lock one isolator."],
+  ["lock1", "Personal padlock (worker 1)", "-0.155m 0.112m 0.079m", "Each worker applies his or her own lock and keeps the only key: one person, one lock, one key.", "Tap the first worker's padlock."],
+  ["lock2", "Second worker's padlock", "-0.125m 0.112m 0.079m", "Every person working on the machine adds a lock. The machine cannot be re-energised until the last lock is removed.", "Tap the second worker's padlock."],
+  ["tag", "Danger tag", "-0.152m 0.065m 0.079m", "Warns others not to operate and states who applied the lock, when, and how to contact them. A tag alone does not stop anyone operating the isolator: it supplements the lock.", "Tap the tag that says who locked the isolator."],
+  ["tester", "Voltage tester (verify)", "0.11m 0.23m 0.029m", "After locking, prove zero energy: try the start button (then return it to OFF) and test for absence of voltage on every phase, with a tester proved on a known live source before and after.", "Tap the instrument used to prove zero voltage."],
+  ["motor", "Machine (motor)", "0.1m 0.042m 0.103m", "The equipment being worked on. Every energy source it has must be identified: electrical, mechanical, hydraulic, pneumatic, thermal and gravity.", "Tap the machine being worked on."],
+  ["feeder", "Supply cable (conduit)", "-0.09m 0.06m 0.035m", "Carries the 415 V supply from the isolator to the motor. With the isolator locked OFF it should be dead, but it is still tested before work.", "Tap the supply cable to the motor."],
+  ["coupling", "Coupling (stored energy)", "0.178m 0.042m 0.083m", "Rotating parts can keep moving after the supply is cut, and springs, capacitors and pressurised lines can hold energy. Stored energy is released or blocked before work starts.", "Tap the rotating part that can hold stored energy."]] },
 { id: "pmmc", u: 2, icon: "🧲", name: "PMMC instrument", sub: "Magnet, soft-iron core, coil, hairsprings and pointer: change the current and watch the deflection.",
   orbit: "0deg 78deg auto", parts: [
   ["magnet", "Permanent magnet", "-0.0575m -0.03m 0.016m", "A horseshoe permanent magnet (Alnico or similar) provides a strong, steady field B. Because B is constant, the deflecting torque is directly proportional to current, which is why the scale is uniform (linear).", "Tap the part that produces the steady magnetic field B."],
@@ -1735,6 +1814,76 @@ const AR_MODELS = [
   ["tx", "Transmitter (converter)", "0m 0.114m 0.023m", "Amplifies the microvolt-to-millivolt emf, rejects noise and outputs flow rate and total, typically as 4–20 mA.", "Tap the converter that shows the flow rate."]] }
 ];
 
+/* ---------- Unit I 3D models: interactive panels ---------- */
+const LOTO_STEPS = ["Prepare: identify every energy source and its isolation point", "Notify the affected workers that the machine will be shut down", "Shut the machine down by its normal stop procedure", "Isolate: switch the isolator to OFF", "Lock and tag: each worker applies a personal padlock and a tag", "Release or block stored energy (rotating parts, springs, capacitors, pressure)", "Verify: try to start, then test for absence of voltage"];
+const u1Win = (key, xp, el) => { if (!S.done[key]) { S.done[key] = today(); addXP(xp, el); logEvent({ m: "lab", i: key, u: 1, c: true, xp, d: "solved" }); save(); return ` · +${xp} XP`; } return ""; };
+const U1CTL = {
+  vernier: { html: `<div class="card arctl"><b>Read the caliper</b><p class="small">Least count 0.02 mm. Read the job between the outside jaws. Then apply a zero error: with the jaws closed, the vernier zero sits to the <b>right</b> of the main-scale zero and the 4th vernier division coincides.</p>
+      <div class="grid g3"><label class="small">MSR (mm)<input id="vMsr" inputmode="decimal"></label><label class="small">VSC (division)<input id="vVsc" inputmode="decimal"></label><label class="small">Reading (mm)<input id="vRd" inputmode="decimal"></label></div>
+      <div class="grid g2" style="margin-top:6px"><label class="small">Zero error (mm, with sign)<input id="vZe" inputmode="decimal"></label><label class="small">Corrected reading (mm)<input id="vCr" inputmode="decimal"></label></div>
+      <div class="row" style="margin-top:8px"><button class="btn" id="vChk">Check</button><span class="small" id="vMsg"></span></div></div>`,
+    init() { $("#vChk").onclick = () => { const v = ["#vMsr", "#vVsc", "#vRd", "#vZe", "#vCr"].map(s => parseFloat($(s).value)), a = [23, 17, 23.34, 0.08, 23.26];
+      const ok = v.map((x, i) => Math.abs(x - a[i]) < 0.005); const all = ok.every(Boolean);
+      logEvent({ m: "lab", i: "ar-vernier-read", u: 1, c: all, xp: 0, d: v.join("/") });
+      $("#vMsg").innerHTML = all ? "All correct: 23 + 17 × 0.02 = 23.34 mm; zero error = +4 × 0.02 = +0.08 mm; corrected = 23.34 − 0.08 = 23.26 mm" + u1Win("ar-vernier-read", 15, $("#vChk")) + "."
+        : ok.map((o, i) => (o ? "✓ " : "✗ ") + ["MSR", "VSC", "reading", "zero error", "corrected"][i]).join(" · ") + ". Hint: a zero error to the right of zero is positive and is subtracted."; }; } },
+  earthtester: { html: `<div class="card arctl"><b>Move the potential spike</b>
+      <div class="row"><span class="small" style="width:120px">P at % of D</span><input type="range" id="eP" min="20" max="90" value="62" step="1" style="flex:1" aria-label="Position of P as a percentage of D"><b id="ePv">62 %</b></div>
+      <div class="row"><span class="small" style="width:120px">E–C distance D</span><input type="range" id="eD" min="20" max="60" value="30" step="1" style="flex:1" aria-label="E to C distance in metres"><b id="eDv">30 m</b></div>
+      <div class="small" id="eCalc"></div><svg id="eSvg" viewBox="0 0 300 120" style="width:100%;max-width:420px;margin-top:6px"></svg></div>`,
+    init() { const rho = 100, Rt = 4.0, a = rho / (2 * Math.PI * Rt), I = 0.01;
+      const Rm = (p, D) => rho / (2 * Math.PI) * (1 / a - 1 / (p * D) - 1 / D + 1 / ((1 - p) * D));
+      const upd = () => { const p = +$("#eP").value / 100, D = +$("#eD").value; $("#ePv").textContent = Math.round(p * 100) + " %"; $("#eDv").textContent = D + " m";
+        const R = Rm(p, D), err = (R - Rt) / Rt * 100;
+        $("#eCalc").innerHTML = `Uniform soil ρ = 100 Ω·m, true electrode resistance 4.00 Ω, test current I = 10 mA.<br>P at ${(p * D).toFixed(1)} m: V = <b>${(I * R * 1000).toFixed(1)} mV</b> → R = V/I = <b>${R.toFixed(2)} Ω</b> (${err >= 0 ? "+" : ""}${err.toFixed(1)} % from the true value)` + (Math.abs(p - 0.62) < 0.006 ? "<br><b>At 62 % the terms from E and C cancel: the tester reads the true resistance.</b>" : "");
+        let pts = ""; for (let q = 0.2; q <= 0.901; q += 0.01) { const x = 20 + (q - 0.2) / 0.7 * 270, y = 100 - Math.max(0, Math.min(1, Rm(q, D) / 9)) * 90; pts += `${x.toFixed(1)},${y.toFixed(1)} `; }
+        const cx = 20 + (p - 0.2) / 0.7 * 270, cy = 100 - Math.max(0, Math.min(1, R / 9)) * 90, ty = 100 - Rt / 9 * 90, x62 = 20 + 0.42 / 0.7 * 270;
+        $("#eSvg").innerHTML = `<line x1="20" y1="100" x2="290" y2="100" stroke="currentColor" opacity=".4"/><line x1="20" y1="${ty}" x2="290" y2="${ty}" stroke="#2e7d32" stroke-dasharray="4 3"/><line x1="${x62}" y1="8" x2="${x62}" y2="100" stroke="#c9a227" stroke-dasharray="3 3"/>
+          <polyline points="${pts}" fill="none" stroke="#1f6fb2" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="5" fill="#c0392b"/>
+          <text x="22" y="${ty - 4}" font-size="9" fill="#2e7d32">true 4.00 Ω</text><text x="${x62 + 3}" y="16" font-size="9" fill="#9a7a10">62 %</text><text x="20" y="116" font-size="9" fill="currentColor">20 %</text><text x="270" y="116" font-size="9" fill="currentColor">90 %</text><text x="120" y="116" font-size="9" fill="currentColor">P position (% of D)</text>`;
+        if (Math.abs(p - 0.62) < 0.006 && !S.done["ar-earthtester-62"]) { S.done["ar-earthtester-62"] = today(); logEvent({ m: "lab", i: "ar-earthtester-62", u: 1, c: true, xp: 0, d: "D" + D }); save(); } };
+      $("#eP").oninput = upd; $("#eD").oninput = upd; upd(); } },
+  megger: { html: `<div class="card arctl"><b>Polarisation index (PI) test</b><p class="small">Test voltage applied for 10 minutes. The 1-minute reading is on the display: R<sub>1</sub> = 4.10 GΩ.</p>
+      <div class="row small" style="gap:6px">Test voltage: <button class="btn ghost" data-mv="500">500 V</button><button class="btn ghost" data-mv="1000">1 kV</button><button class="btn ghost" data-mv="5000">5 kV</button></div>
+      <div class="row"><span class="small" style="width:120px">R<sub>10</sub> (10 min)</span><input type="range" id="mR10" min="2" max="25" value="13.5" step="0.1" style="flex:1" aria-label="Ten-minute insulation resistance in gigaohms"><b id="mR10v">13.5 GΩ</b></div>
+      <div class="small" id="mCalc"></div></div>`,
+    init() { let V = 1000; const R1 = 4.1;
+      const upd = () => { const R10 = +$("#mR10").value, PI = R10 / R1; $("#mR10v").textContent = R10.toFixed(1) + " GΩ";
+        const cls = PI < 1 ? ["dangerous", "#c0392b"] : PI < 2 ? ["questionable", "#c77800"] : PI <= 4 ? ["good", "#2e7d32"] : ["very good", "#2e7d32"];
+        $("#mCalc").innerHTML = `Leakage current at ${V >= 1000 ? V / 1000 + " kV" : V + " V"}: I<sub>1</sub> = V/R<sub>1</sub> = <b>${(V / (R1 * 1e9) * 1e6).toFixed(3)} µA</b>, I<sub>10</sub> = <b>${(V / (R10 * 1e9) * 1e6).toFixed(3)} µA</b><br>PI = R<sub>10</sub>/R<sub>1</sub> = ${R10.toFixed(1)}/${R1.toFixed(2)} = <b>${PI.toFixed(2)}</b> → insulation <b style="color:${cls[1]}">${cls[0]}</b><br><span class="muted">Guide: PI below 1 dangerous, 1–2 questionable, 2–4 good, above 4 very good. Dry, clean insulation keeps absorbing charge, so its resistance rises with time; wet or dirty insulation stays flat (PI near 1).</span>`;
+        $$("[data-mv]").forEach(b => b.classList.toggle("on", +b.dataset.mv === V)); };
+      $$("[data-mv]").forEach(b => b.onclick = () => { V = +b.dataset.mv; upd(); }); $("#mR10").oninput = upd; upd(); } },
+  deadweight: { html: `<div class="card arctl"><b>Calibrate the gauge</b><p class="small">Piston area A = 1 cm², g = 9.81 m/s². Choose the total mass on the piston and the direction of the run.</p>
+      <div class="row"><span class="small" style="width:110px">Total mass m</span><input type="range" id="dM" min="0.5" max="10" value="6" step="0.5" style="flex:1" aria-label="Total mass in kilograms"><b id="dMv">6.0 kg</b></div>
+      <div class="row small" style="gap:6px;margin-top:4px">Run: <button class="btn ghost on" data-dir="1">Rising</button><button class="btn ghost" data-dir="-1">Falling</button></div>
+      <div class="small" id="dCalc"></div></div>`,
+    init() { let dir = 1;
+      const upd = () => { const m = +$("#dM").value; $("#dMv").textContent = m.toFixed(1) + " kg"; const P = m * 9.81 / 1e-4 / 1e5, G = 1.008 * P + (dir > 0 ? 0.02 : 0.07), e = G - P, ok = Math.abs(e) <= 0.1;
+        $("#dCalc").innerHTML = `True pressure P = m·g/A = ${m.toFixed(1)} × 9.81 / 1×10⁻⁴ = <b>${(P * 1e5 / 1000).toFixed(1)} kPa = ${P.toFixed(3)} bar</b><br>Gauge under test (${dir > 0 ? "rising" : "falling"}): <b>${G.toFixed(2)} bar</b> → error = <b>${e >= 0 ? "+" : ""}${e.toFixed(3)} bar</b> = ${(e / 10 * 100).toFixed(2)} % of span (0–10 bar)<br>Class 1.0 allows ±0.10 bar: <b style="color:${ok ? "#2e7d32" : "#c0392b"}">${ok ? "within limits" : "outside limits — adjust or reject"}</b><br><span class="muted">Hysteresis = falling − rising reading = 0.05 bar at every point. The pointer drawn on the 3D gauge shows the rising reading at 6 kg.</span>`;
+        $$("[data-dir]").forEach(b => b.classList.toggle("on", +b.dataset.dir === dir)); };
+      $$("[data-dir]").forEach(b => b.onclick = () => { dir = +b.dataset.dir; upd(); }); $("#dM").oninput = upd; upd(); } },
+  traceability: { html: `<div class="card arctl"><b>How accurate must each standard be?</b><p class="small">With a test uncertainty ratio (TUR), each standard must be TUR times better than the level it calibrates.</p>
+      <div class="row"><span class="small" style="width:150px">Instrument tolerance ±</span><input type="range" id="tT" min="0.1" max="5" value="1" step="0.1" style="flex:1" aria-label="Instrument tolerance in percent"><b id="tTv">1.0 %</b></div>
+      <div class="row small" style="gap:6px;margin-top:4px">TUR: <button class="btn ghost on" data-tur="4">4 : 1</button><button class="btn ghost" data-tur="10">10 : 1</button></div>
+      <div class="small" id="tCalc"></div></div>`,
+    init() { let tur = 4;
+      const f = x => x >= 0.01 ? x.toFixed(3).replace(/0+$/, "").replace(/\.$/, "") + " %" : (x * 1e4).toFixed(2) + " ppm";
+      const upd = () => { const t = +$("#tT").value; $("#tTv").textContent = t.toFixed(1) + " %";
+        $("#tCalc").innerHTML = `Instrument in use: ±${t.toFixed(1)} %<br>Working standard: better than <b>±${f(t / tur)}</b><br>Secondary standard: better than <b>±${f(t / tur ** 2)}</b><br>Primary standard: better than <b>±${f(t / tur ** 3)}</b><br><span class="muted">Each step up the chain the uncertainty shrinks and the number of standards falls. Every link must be calibrated within its due date for the chain to stay unbroken.</span>`;
+        $$("[data-tur]").forEach(b => b.classList.toggle("on", +b.dataset.tur === tur)); };
+      $$("[data-tur]").forEach(b => b.onclick = () => { tur = +b.dataset.tur; upd(); }); $("#tT").oninput = upd; upd(); } },
+  loto: { html: `<div class="card arctl"><b>Put the LOTO steps in order</b><p class="small">Use ▲ ▼ to arrange the steps, then check.</p><ol class="small" id="lList" style="padding-left:18px"></ol>
+      <div class="row"><button class="btn" id="lChk">Check order</button><span class="small" id="lMsg"></span></div></div>`,
+    init() { let order = seededShuffle(LOTO_STEPS.map((s, i) => i), String(Math.random())); if (order.every((v, i) => v === i)) order.reverse();
+      const draw = () => { $("#lList").innerHTML = order.map((k, i) => `<li style="margin:4px 0"><div style="display:flex;gap:6px;align-items:center"><span style="flex:1">${LOTO_STEPS[k]}</span><button class="btn ghost" style="padding:2px 9px;min-height:0" data-mvup="${i}" aria-label="Move up" ${i ? "" : "disabled"}>▲</button><button class="btn ghost" style="padding:2px 9px;min-height:0" data-mvdn="${i}" aria-label="Move down" ${i < order.length - 1 ? "" : "disabled"}>▼</button></div></li>`).join(""); };
+      $("#lList").onclick = e => { const u = e.target.closest("[data-mvup]"), d = e.target.closest("[data-mvdn]");
+        if (u) { const i = +u.dataset.mvup; [order[i - 1], order[i]] = [order[i], order[i - 1]]; draw(); }
+        if (d) { const i = +d.dataset.mvdn; [order[i + 1], order[i]] = [order[i], order[i + 1]]; draw(); } };
+      $("#lChk").onclick = () => { const right = order.filter((k, i) => k === i).length, all = right === order.length;
+        logEvent({ m: "lab", i: "ar-loto-order", u: 1, c: all, xp: 0, d: order.join("") });
+        $("#lMsg").innerHTML = all ? "Correct order. Work starts only after verification; to restore, remove tools, account for everyone, then each worker removes his or her own lock" + u1Win("ar-loto-order", 15, $("#lChk")) + "." : `${right} of ${order.length} steps are in the right place. Hint: you cannot verify zero energy before you isolate and lock.`; };
+      draw(); } }
+};
 let arState = { quiz: null, timer: null };
 const CARTOON_BTN = `<div class="row" style="margin-top:8px"><button class="btn" id="arCartoon">▶ Play cartoon: apply the load</button></div>`;
 const U3CTL = {
@@ -1757,9 +1906,9 @@ VIEWS.ar = (id) => {
   clearInterval(arState.timer); arState.quiz = null;
   const m = AR_MODELS.find(x => x.id === id);
   if (!m) {
-    $("#arHead").innerHTML = `<div class="kicker" style="color:${COURSE.units[1].color}">Units II and III · 3D and AR</div><h1>See the instruments and sensors in 3D</h1>
+    $("#arHead").innerHTML = `<div class="kicker" style="color:${COURSE.units[0].color}">Units I, II and III · 3D and AR</div><h1>See the instruments and sensors in 3D</h1>
       <p class="muted">Rotate, zoom and explore each instrument, then place it on your desk in augmented reality. On an Android phone (ARCore) or an iPhone/iPad, open a model and tap <b>View in your space</b>. On a laptop, drag to rotate and scroll to zoom. Each model has a <b>Spot the part</b> challenge (+20 XP).</p><div class="card row" style="gap:14px;align-items:center;margin-bottom:14px"><img src="ar/qr_ar.svg" alt="QR code that opens this 3D and AR page" width="110" height="110" style="background:#fff;border-radius:8px"><span class="small"><b>In class:</b> scan this code with a phone camera to open the 3D/AR page, then tap a model and <b>View in your space</b> to place it on the desk.</span></div>`;
-    $("#arBody").innerHTML = [2, 3].map(u => `<h2 style="margin-top:18px;color:${COURSE.units[u - 1].color}">Unit ${["I", "II", "III"][u - 1]} · ${u === 2 ? "Electrical and electronic instruments" : "Sensors and transducers"}</h2><div class="grid g2">${AR_MODELS.filter(a => a.u === u).map(arTile).join("")}</div>`).join(""); return;
+    $("#arBody").innerHTML = [1, 2, 3].map(u => `<h2 style="margin-top:18px;color:${COURSE.units[u - 1].color}">Unit ${["I", "II", "III"][u - 1]} · ${["Measurements, standards and safety", "Electrical and electronic instruments", "Sensors and transducers"][u - 1]}</h2><div class="grid g2">${AR_MODELS.filter(a => a.u === u).map(arTile).join("")}</div>`).join(""); return;
   }
   loadMV();
   if (!S.labs["ar-" + m.id]) { S.labs["ar-" + m.id] = 1; addXP(5); logEvent({ m: "open", i: "ar-" + m.id, u: m.u, xp: 5 }); checkBadges(); save(); }
@@ -1776,6 +1925,7 @@ VIEWS.ar = (id) => {
     : m.id === "dso" ? `<div class="card arctl"><b>Read the screen</b><p class="small">Screen: CH1 2.00 V/div (channel set to 1×), M 200 µs/div. The probe switch is at <b>×10</b>. Find the actual signal values.</p>
       <div class="grid g3"><label class="small">Vpp (V)<input id="dVpp" inputmode="decimal"></label><label class="small">Vrms (V)<input id="dVrms" inputmode="decimal"></label><label class="small">f (Hz)<input id="dF" inputmode="decimal"></label></div>
       <div class="row" style="margin-top:8px"><button class="btn" id="dChk">Check</button><span class="small" id="dMsg"></span></div></div>`
+    : U1CTL[m.id] ? U1CTL[m.id].html
     : U3CTL[m.id] ? U3CTL[m.id]
     : `<div class="card arctl"><b>Where does each lead go?</b><p class="small">Voltage: black → COM, red → VΩHz, meter in <b>parallel</b>. Current: black → COM, red → mA or 10 A, meter in <b>series</b> with the load. Resistance: switch the circuit off first.</p></div>`;
   $("#arBody").innerHTML = `<div class="arwrap">
@@ -1840,6 +1990,7 @@ VIEWS.ar = (id) => {
       logEvent({ m: "lab", i: "ar-dso-read", u: 2, c: all, xp: 0, d: v.join("/") });
       if (all && !S.done["ar-dso-read"]) { S.done["ar-dso-read"] = today(); addXP(15, $("#dChk")); logEvent({ m: "lab", i: "ar-dso-read", u: 2, c: true, xp: 15, d: "solved" }); save(); } };
   }
+  if (U1CTL[m.id]) U1CTL[m.id].init();
   if (U3CTL[m.id]) {
     let cartoon = false; const btn = $("#arCartoon");
     const upd = {
