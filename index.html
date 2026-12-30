@@ -221,13 +221,52 @@ model-viewer.nolbl .hs{display:none}
 .cocard h3{margin:0 0 6px;color:var(--teal);font-size:1.35rem}
 .lg{display:inline-block;min-width:22px;text-align:center;font-weight:700;border-radius:4px;padding:1px 4px}
 .lg.c3{background:color-mix(in srgb,var(--teal) 55%,transparent)}.lg.c2{background:color-mix(in srgb,var(--teal) 35%,transparent)}.lg.c1{background:color-mix(in srgb,var(--teal) 16%,transparent)}
+
+/* ---- faculty profile ---- */
+.fx-hero{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:26px;border-radius:24px;background:linear-gradient(135deg,rgba(124,77,255,.14),rgba(255,64,129,.12) 50%,rgba(255,171,64,.14));border:1px solid rgba(124,77,255,.25)}
+.fx-ring{position:relative;width:210px;aspect-ratio:3/4;border-radius:26px;padding:5px;background:conic-gradient(from var(--a,0deg),#7C4DFF,#FF4081,#FFAB40,#00E5FF,#7C4DFF);animation:fxspin 6s linear infinite}
+.fx-ring img{width:100%;height:100%;object-fit:cover;border-radius:22px;display:block;background:#ddd}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes fxspin{to{--a:360deg}}
+.fx-tag{display:inline-block;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;background:linear-gradient(90deg,#7C4DFF,#FF4081);color:#fff}
+.fx-intro h1{margin:.3em 0 .1em;font-size:clamp(1.8rem,4vw,2.7rem);background:linear-gradient(90deg,#7C4DFF,#FF4081 60%,#FF9100);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-role{margin:.2em 0 .6em;opacity:.8}
+.fx-bio{font-size:1.06rem}
+.fx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.fx-chips span{padding:6px 12px;border-radius:999px;background:var(--card,#fff);border:1px solid rgba(124,77,255,.3);font-size:.92rem;transition:transform .15s}
+.fx-chips span:hover{transform:translateY(-2px) rotate(-1deg);border-color:#FF4081}
+.fx-links{gap:8px;flex-wrap:wrap}
+.fx-h{margin-top:26px}
+.fx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.fx-stat{padding:16px;border-radius:18px;background:var(--card,#fff);border:1px solid rgba(124,77,255,.2);box-shadow:0 6px 18px rgba(124,77,255,.08);transition:transform .2s}
+.fx-stat:hover{transform:translateY(-4px)}
+.fx-stat b{font-size:2.2rem;background:linear-gradient(90deg,#7C4DFF,#FF4081);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fx-stat i{font-style:normal;font-size:1.6rem;font-weight:700;color:#FF4081}
+.fx-stat span{display:block;font-size:.9rem;opacity:.8}
+.fx-card h3{margin-top:0}
+.fx-list{padding-left:18px;margin:0}.fx-list li{margin:6px 0}
+.fx-tl{position:relative;margin-left:10px;padding-left:22px;border-left:3px solid transparent;border-image:linear-gradient(#7C4DFF,#FF4081,#FFAB40) 1}
+.fx-tl>div{position:relative;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid rgba(124,77,255,.15)}
+.fx-tl>div::before{content:"";position:absolute;left:-31px;top:16px;width:14px;height:14px;border-radius:50%;background:#FF4081;box-shadow:0 0 0 4px rgba(255,64,129,.2)}
+.fx-tl span{font-size:.8rem;font-weight:700;color:#7C4DFF;text-transform:uppercase;letter-spacing:.05em;display:block}
+.fx-tl p{margin:.2em 0 0;font-size:.95rem;opacity:.85}
+.fx-tl .now{background:linear-gradient(135deg,rgba(124,77,255,.12),rgba(255,64,129,.12))}
+.fx-tl .now::before{background:#00C853;box-shadow:0 0 0 4px rgba(0,200,83,.25);animation:fxpulse 1.6s infinite}
+@keyframes fxpulse{50%{box-shadow:0 0 0 9px rgba(0,200,83,0)}}
+.fx-strip{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 16px;border-radius:18px;text-decoration:none;color:inherit;background:linear-gradient(135deg,rgba(124,77,255,.12),rgba(255,64,129,.10));border:1px solid rgba(124,77,255,.25);transition:transform .2s}
+.fx-strip:hover{transform:translateY(-2px)}
+.fx-strip img{width:52px;height:66px;object-fit:cover;border-radius:12px;border:3px solid #FF4081}
+.fx-strip b{display:block;font-size:1.1rem;margin-top:3px}.fx-strip span{font-size:.9rem;opacity:.8}
+.fx-strip em{margin-left:auto;font-style:normal;font-weight:700;color:#7C4DFF;white-space:nowrap}
+@media(max-width:700px){.fx-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:18px}.fx-ring{width:150px}.fx-chips,.fx-links{justify-content:center}.fx-strip em{display:none}}
+@media(prefers-reduced-motion:reduce){.fx-ring,.fx-tl .now::before{animation:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#101B23"/><path d="M12 44 A20 20 0 0 1 52 44" stroke="#7CFFB2" stroke-width="4" fill="none"/><line x1="32" y1="44" x2="46" y2="26" stroke="#FF6B5B" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#C8962E"/></svg>
     <span>MeasureQuest<small>EE236AI · BAJAJ BEST · RVCE</small></span></a>
-  <nav class="main"><a href="#home">Home</a><a href="#course">Course</a><a href="#labs">Labs</a><a href="#ar">3D/AR</a><a href="#watch">Watch</a><a href="#arena">Arena</a><a href="#cards">Formulas</a><a href="#board">Leaderboard</a><a href="https://script.google.com/a/macros/rvce.edu.in/s/AKfycbyOIeKhDV6JXOVCqxMJIgyBBsthNStPOKJhA3tVHxAPjC0aI9Gv5z4m7aODHQLj0yQAEw/exec" target="_blank" rel="noopener">CIE Marks ↗</a></nav>
+  <nav class="main"><a href="#home">Home</a><a href="#course">Course</a><a href="#labs">Labs</a><a href="#ar">3D/AR</a><a href="#watch">Watch</a><a href="#arena">Arena</a><a href="#cards">Formulas</a><a href="#board">Leaderboard</a><a href="#faculty">Faculty</a><a href="https://script.google.com/a/macros/rvce.edu.in/s/AKfycbyOIeKhDV6JXOVCqxMJIgyBBsthNStPOKJhA3tVHxAPjC0aI9Gv5z4m7aODHQLj0yQAEw/exec" target="_blank" rel="noopener">CIE Marks ↗</a></nav>
   <div class="hud"><span class="chip hide-m" id="hudRank">🔧 Trainee</span><span class="chip">⚡ <span id="hudXP">0</span></span><span class="chip" title="Current streak of correct answers">🔥 <span id="hudStreak">0</span></span>
     <button class="avatar" id="hudAvatar" onclick="location.hash='#me'" aria-label="My profile">👤</button></div>
 </div></header>
@@ -249,6 +288,7 @@ model-viewer.nolbl .hs{display:none}
       <div class="stats"><div class="stat"><b id="hmXP">0</b><span>XP</span></div><div class="stat"><b id="hmAcc">–</b><span>accuracy</span></div><div class="stat"><b id="hmStreak">0</b><span>best streak</span></div><div class="stat"><b id="hmBadges">0</b><span>badges</span></div></div>
     </div>
   </div>
+  <a class="fx-strip" href="#faculty"><img src="faculty_vdk.jpg" alt="" width="300" height="400"><div><div class="fx-tag">✨ meet your faculty</div><b>Dr. Veena Divya Krishnappa</b><span>Biomedical AI · VLSI · IoT · the person behind MeasureQuest</span></div><em>View profile →</em></a>
   <div class="grid g2">
     <div class="card mission"><div class="kicker" style="color:#FFD166">Daily mission · resets at midnight</div><h2>Today's five</h2><p class="muted" id="missionTxt"></p><button class="btn gold" id="missionBtn" onclick="startArena(S.daily[today()]?'quick':'daily')">Start today's mission</button></div>
     <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🏆 This week's top five</h3><a href="#board" class="small">Full leaderboard →</a></div><div id="miniBoard" style="margin-top:8px"></div></div>
@@ -285,10 +325,10 @@ model-viewer.nolbl .hs{display:none}
   <h2 style="margin-top:22px">Laboratory experiments</h2><div class="card"><table class="plain" id="coLabs"></table></div>
   <h2 style="margin-top:22px">Reference books</h2><div class="card"><ol id="coBooks"></ol></div>
   <h2 style="margin-top:22px">Faculty</h2>
-  <div class="card"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="avatar" style="width:64px;height:64px;font-size:26px;flex:none">V</div><div>
+  <div class="card"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><img src="faculty_vdk.jpg" alt="Dr. Veena Divya Krishnappa" width="300" height="400" style="width:64px;height:84px;object-fit:cover;border-radius:12px;flex:none"><div>
     <h3 style="margin:0">Dr. Veena Divya Krishnappa</h3><p class="muted" style="margin:.2em 0">Assistant Professor (Senior Scale), Department of Electronics and Communication Engineering, RV College of Engineering, Bengaluru</p>
     <p>Ph.D. in Biomedical Imaging and Deep Learning (VTU, 2021); M.Tech in VLSI and Embedded Systems; B.E. in Instrumentation Technology. Over 16 years of teaching and laboratory experience in measurements, instrumentation, VLSI and embedded systems.</p>
-    <div class="row"><a class="btn sm ghost" href="https://scholar.google.com/citations?user=jlX52pwAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a class="btn sm ghost" href="https://www.linkedin.com/in/dr-veena-divya-krishnappa-3a7698bb" target="_blank" rel="noopener">LinkedIn</a></div></div></div></div>
+    <div class="row"><a class="btn sm ghost" href="https://scholar.google.com/citations?user=jlX52pwAAAAJ" target="_blank" rel="noopener">Google Scholar</a><a class="btn sm ghost" href="https://www.linkedin.com/in/dr-veena-divya-krishnappa-3a7698bb" target="_blank" rel="noopener">LinkedIn</a><a class="btn sm" href="#faculty">Full profile →</a></div></div></div></div>
   <h2 style="margin-top:22px">How MeasureQuest works</h2>
   <div class="grid g3"><div class="card"><h3>⚡ Earn XP</h3><p>10–20 XP per correct answer depending on difficulty, +5 for answering in under 10 s, and a streak bonus. Repeating a question already answered correctly earns reduced XP. Labs and challenges give 10–40 XP.</p></div>
     <div class="card"><h3>🎖️ Climb the ranks</h3><p>Trainee → Lab Assistant → Technician → Calibration Engineer → Test Engineer → Instrumentation Engineer → Metrologist → Chief Measurement Officer.</p></div>
@@ -343,6 +383,59 @@ model-viewer.nolbl .hs{display:none}
   <select id="boardMode" onchange="VIEWS.board()" style="padding:8px;border-radius:8px;margin-bottom:12px"><option value="week">This week</option><option value="all">All time</option></select><div id="boardBody"></div></section>
 
 <!-- ME -->
+<!-- FACULTY PROFILE -->
+<section class="view" id="v-faculty">
+  <div class="fx-hero">
+    <div class="fx-ring"><img src="faculty_vdk.jpg" alt="Dr. Veena Divya Krishnappa" width="300" height="400"></div>
+    <div class="fx-intro">
+      <div class="fx-tag">✨ your faculty · Section C</div>
+      <h1>Dr. Veena Divya Krishnappa</h1>
+      <p class="fx-role">Assistant Professor (Senior Scale) · Dept. of Electronics and Communication Engineering · RV College of Engineering, Bengaluru</p>
+      <p class="fx-bio">Engineer, researcher and the person behind MeasureQuest. Works where <b>sensors, deep learning and silicon</b> meet — from AI that reads dental X-rays to FinFET circuits for IoT. In class: fewer slides, more labs, case files and games. 🎮📏</p>
+      <div class="fx-chips"><span>🧠 Biomedical AI</span><span>🦷 Medical imaging</span><span>🔬 VLSI &amp; FinFET</span><span>🛠️ Embedded systems</span><span>📡 IoT healthcare</span><span>📏 Measurements</span></div>
+      <div class="row fx-links"><a class="btn" href="mailto:veenadivyak@rvce.edu.in">📩 Email</a><a class="btn ghost" href="https://www.youtube.com/@dr.veenadivyakrishnappa9100" target="_blank" rel="noopener">▶ YouTube</a><a class="btn ghost" href="https://scholar.google.com/citations?user=jlX52pwAAAAJ" target="_blank" rel="noopener">🎓 Google Scholar</a><a class="btn ghost" href="https://www.linkedin.com/in/dr-veena-divya-krishnappa-3a7698bb" target="_blank" rel="noopener">💼 LinkedIn</a></div>
+    </div>
+  </div>
+
+  <h2 class="fx-h">📊 Stats check</h2>
+  <div class="fx-stats">
+    <div class="fx-stat"><b data-cnt="16">0</b><i>+</i><span>years teaching &amp; labs</span></div>
+    <div class="fx-stat"><b data-cnt="7">0</b><span>journal papers</span></div>
+    <div class="fx-stat"><b data-cnt="16">0</b><i>+</i><span>conference papers</span></div>
+    <div class="fx-stat"><b data-cnt="6">0</b><span>book chapters</span></div>
+    <div class="fx-stat"><b data-cnt="3">0</b><span>patents filed</span></div>
+    <div class="fx-stat"><b data-cnt="43">0</b><span>journals &amp; conferences reviewed for</span></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card fx-card"><h3>🎬 Built for this class</h3>
+      <ul class="fx-list"><li><b>MeasureQuest</b> — this site: labs, Arena, 3D/AR models, leaderboard</li><li><b>FEMS in 60 Seconds</b> — short concept videos on the YouTube channel</li><li><b>Case files</b> — "spot the lying sensor" investigations in class</li><li><b>20 3D models</b> with correct-vs-wrong measurement case studies</li></ul></div>
+    <div class="card fx-card"><h3>🔥 Latest drops</h3>
+      <ul class="fx-list"><li><b>IEEE Access 2026</b> — ultra-low-power injection-locked CDR in 18 nm FinFET for IoT</li><li><b>IEEE EMBC 2026</b> — JanConnect citizen-grievance platform, and robotic toilet-seat decontamination</li><li><b>Maker Faire Hannover 2026</b> — invited exhibitor with the BruxSense sleep-bruxism wearable</li><li><b>IEEE ISBI 2026</b> — technical programme committee reviewer</li></ul></div>
+  </div>
+
+  <h2 class="fx-h">🗺️ The lore (career journey)</h2>
+  <div class="fx-tl">
+    <div><span>2004</span><b>B.E., Instrumentation Technology</b><p>SJCE, Mysuru — where the measurements story began</p></div>
+    <div><span>2004–06</span><b>Software Test Engineer</b><p>Lorgan ComTech, Mysuru — industry first, testing everything</p></div>
+    <div><span>2008</span><b>M.Tech., VLSI Design &amp; Embedded Systems</b><p>VTU</p></div>
+    <div><span>2008–12</span><b>Lecturer</b><p>Maharaja Institute of Technology, Mysuru ("Best Lecturer", ECE) · Dayananda Sagar College of Engineering</p></div>
+    <div><span>2012</span><b>Joined RV College of Engineering</b><p>Electronics &amp; Instrumentation; ECE from January 2025</p></div>
+    <div><span>2021</span><b>Ph.D., Biomedical Imaging &amp; Deep Learning</b><p>VTU — AI for early detection of teeth and jaw disorders on panoramic X-rays; built <b>DantAstra</b>, used by RV Dental College radiologists</p></div>
+    <div><span>2023</span><b>VTU Research Supervisor</b><p>Guiding Ph.D. research</p></div>
+    <div class="now"><span>now</span><b>Teaching you EE236AI 👋</b><p>And SoC Design, research in biomedical AI and IoT, IDP and CIE coordination</p></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card fx-card"><h3>🧩 Side quests</h3>
+      <ul class="fx-list"><li>Faculty Advisor, <b>IEEE Sensors Council Student Chapter</b>, RVCE</li><li>IDP Coordinator (ECE) and CIE Test Coordinator</li><li>Reviewer for 11 journals and 32 conferences (IEEE EMBC, CSITSS, CONECCT, JENRS…)</li><li>Session chair, IEEE ICWITE 2025 &amp; 2026 and IEEE CSITSS 2024</li><li>Member, IEEE · IEEE EMBS · IUCEE</li></ul></div>
+    <div class="card fx-card"><h3>💬 Talk to me about</h3>
+      <div class="fx-chips"><span>🔧 PBL &amp; mini-project ideas</span><span>📝 Writing your first paper</span><span>📡 Sensors &amp; IoT builds</span><span>🧠 AI for healthcare</span><span>🏅 IEEE Sensors Council chapter</span><span>🔬 CoE in Sensor Technology</span></div>
+      <p class="small muted" style="margin-top:10px">📩 <a href="mailto:veenadivyak@rvce.edu.in">veenadivyak@rvce.edu.in</a> — mention your USN and section.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:16px">Research IDs: Scopus 57196194328 · Web of Science O-9347-2016 · ORCID 0009-0007-6136-2928</p>
+</section>
+
 <section class="view" id="v-me"><div id="meHead"></div>
   <h2 style="margin-top:22px">Unit mastery</h2><div class="card grid" id="meUnits"></div>
   <h2 style="margin-top:22px">Badges</h2><div class="grid g4" id="meBadges"></div>
@@ -1008,6 +1101,11 @@ const FACTS = [
   "A smartphone contains a MEMS accelerometer smaller than a grain of rice.",
   "An oscilloscope should be 3–5 times faster than the rise time being measured."
 ];
+VIEWS.faculty = () => {
+  $$("#v-faculty [data-cnt]").forEach(el => { const n = +el.dataset.cnt; let k = 0; const st = Math.max(1, Math.round(n / 25)); el.textContent = "0";
+    const t = setInterval(() => { k = Math.min(n, k + st); el.textContent = k; if (k >= n) clearInterval(t); }, 40); });
+  logEvent({ m: "open", i: "faculty", u: 0, xp: 0 });
+};
 VIEWS.home = () => {
   const r = rankOf(S.xp), pct = r.hi > r.lo ? (S.xp - r.lo) / (r.hi - r.lo) : 1;
   drawMeter($("#homeMeter"), pct, r);
